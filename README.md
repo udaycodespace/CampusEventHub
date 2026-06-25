@@ -391,7 +391,7 @@ You MUST credit SOMAPURAM UDAY as original author and link to the original repo.
 
 **Commercial use is ILLEGAL** without explicit permission.
 
-[Full License →](LICENSE.md)
+[Full License →](LICENSE)
 
 ---
 
