@@ -1,31 +1,60 @@
-MIT License
+CampusEventHub Custom License
 
-Copyright (c) 2026 Uday (@udaycodespace) and Gayatri (@Gayatri-3168)
+Copyright © 2024-2026 SOMAPURAM UDAY (@udaycodespace)
+All Rights Reserved
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+OWNERSHIP
+This project is owned, maintained, and copyrighted solely by SOMAPURAM UDAY.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+USAGE RIGHTS
+You are allowed to:
+- Use this project for educational and personal purposes
+- View, study, and learn from the source code
+- Deploy and run this project for non-commercial use
+- Contribute meaningful features, bug fixes, and improvements
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+CONTRIBUTION POLICY
+Contributions are welcome ONLY for:
+- Real bugs that break core functionality
+- Features that solve actual problems (verified by maintainer)
+- Performance improvements
+- Security fixes
+- Documentation improvements
 
----
+Contributions NOT accepted for:
+- UI/styling preferences
+- Unnecessary refactors
+- Feature requests without real-world use case
+- Changes solving hypothetical problems
 
-This project was built as part of a remote internship program.
-If you use, fork, or build on this work - please credit the original developers.
+MERGED CONTRIBUTIONS
+If your PR is merged:
+- You may credit this project and contribution in your resume, LinkedIn, and portfolio
+- You retain copyright of your specific contribution
+- The overall project remains owned by SOMAPURAM UDAY
+- You can link to this repository as proof of contribution
 
-Uday - @udaycodespace - Frontend, Backend, Architecture
-Gayatri - @Gayatri-3168 - Backend
+FORK POLICY
+If you fork this project:
+- You MUST credit SOMAPURAM UDAY as the original author
+- Include link to original repository: https://github.com/springboardmentor212/CampusEventHub
+- Clearly state "Based on CampusEventHub by Uday" in your fork's README
+- Same contribution policy applies to your fork
 
-Feel free to reach out via GitHub if you have questions or want to collaborate.
+COMMERCIAL USE
+Selling, licensing, or using this project for commercial purposes is ILLEGAL without explicit written permission from SOMAPURAM UDAY.
+
+NO WARRANTY
+This software is provided "as-is" without any warranty of any kind. The author is not liable for any damages or issues arising from use.
+
+ENFORCEMENT
+Violations of this license will result in:
+- DMCA takedown notices
+- Legal action against unauthorized commercial use
+- Removal of your contributions and PR merge
+- Blacklist from future contributions
+
+Questions or permission requests?
+Contact: udaysomapuram@gmail.com or GitHub (@udaycodespace)
+
+Last Updated: February 2026
