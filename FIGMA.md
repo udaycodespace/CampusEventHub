@@ -1,56 +1,50 @@
-## 🎨 Design Requirement (Figma)
-
-<p align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" width="22"/> 
-  <strong>Figma is the source of truth for UI/UX.</strong>
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" width="72" alt="Figma logo">
 </p>
 
-- Every milestone must have a completed Figma design before development begins  
-- Implementation strictly follows the approved design  
-- Designs are reviewed by the Springboard mentor  
-- Iterations are expected based on review feedback  
+<h1 align="center">Design First</h1>
 
----
-
-## 🚀 Milestones
-
-### 🔐 Milestone 1: Authentication & User Management  
-<p>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" width="18"/> 
-  <a href="https://www.figma.com/design/5GKGBR5XY6OspVUIeqM5W3/TEAM-4?node-id=0-1&p=f">View Design</a>
+<p align="center">
+  <b>We design every screen in Figma before we write a single line of code.</b>
 </p>
-Completed by: [@udaycodespace](https://github.com/udaycodespace)
 
----
-
-### 📅 Milestone 2: Event Listing & Registration  
-<p>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" width="18"/> 
-  <a href="https://www.figma.com/proto/Fh2pUVk98y48OHGQs6HkTc/Untitled?node-id=42-2&starting-point-node-id=6%3A176&t=i2eAWnYdnF3TzRnl-1">View Prototype</a>
+<p align="center">
+  <img alt="Tool: Figma" src="https://img.shields.io/badge/tool-Figma-F24E1E?style=flat-square&logo=figma&logoColor=white">
+  <img alt="Reviewed by Springboard mentor" src="https://img.shields.io/badge/reviewed%20by-Springboard%20mentor-7c3aed?style=flat-square">
+  <img alt="Milestones" src="https://img.shields.io/badge/milestones-4-0f766e?style=flat-square">
 </p>
-Completed by: [@revan-konda](https://github.com/Konda-coder)
 
----
+## How we design
 
-### 📊 Milestone 3: Event Management Dashboard  
-<p>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" width="18"/> 
-  <a href="https://www.figma.com/design/s5XdxLWZcHFrkTGiGpAhm8/UDAY?node-id=0-1&t=PXQ5duxoxPMHnSdG-1">View Design</a>
-</p>
-Completed by: [@udaycodespace](https://github.com/udaycodespace)
+Each milestone goes through the same path. Code starts only after the mentor approves the design.
 
----
+```mermaid
+flowchart LR
+    A["Plan the screens<br/>and user flow"]:::plan --> B["Design the UI<br/>in Figma"]:::design
+    B --> C["Link screens into<br/>a clickable prototype"]:::proto
+    C --> D{"Mentor<br/>review"}:::review
+    D -->|"changes needed"| B
+    D -->|"approved"| E["Start coding<br/>from the design"]:::build
 
-### 💬 Milestone 4: Community Feedback & Interaction  
-<p>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" width="18"/> 
-  <a href="https://www.figma.com/design/iL29eYExIk518SKPGYQyyO/Untitled?node-id=0-1&p=f&t=FNnu5mBHpyYCIJnL-0">View Design</a>
-</p>
-Completed by: [@udaycodespace](https://github.com/udaycodespace)
+    classDef plan fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef design fill:#fee2e2,stroke:#f24e1e,color:#7f1d1d
+    classDef proto fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef review fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef build fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
 
----
+| Rule | What it means |
+|:--|:--|
+| Design before code | No milestone is built until its Figma design is finished |
+| Build what was designed | Layout, spacing and flow in code match the approved design |
+| Mentor review | The Springboard mentor reviews every design |
+| Feedback loop | We update the design after each review, then review again |
 
-## 📝 Note
+## Milestones
 
-> These designs act as the baseline for implementation.  
-> UI/UX may evolve after mentor review and further iterations.
+| # | Milestone | Figma | Designed by |
+|:-:|:--|:--|:--|
+| 1 | Authentication and user management | [Open design](https://www.figma.com/design/5GKGBR5XY6OspVUIeqM5W3/TEAM-4?node-id=0-1&p=f) | [@udaycodespace](https://github.com/udaycodespace) |
+| 2 | Event listing and registration | [Open prototype](https://www.figma.com/proto/Fh2pUVk98y48OHGQs6HkTc/Untitled?node-id=42-2&starting-point-node-id=6%3A176&t=i2eAWnYdnF3TzRnl-1) | [@revan-konda](https://github.com/Konda-coder) |
+| 3 | Event management dashboard | [Open design](https://www.figma.com/design/s5XdxLWZcHFrkTGiGpAhm8/UDAY?node-id=0-1&t=PXQ5duxoxPMHnSdG-1) | [@udaycodespace](https://github.com/udaycodespace) |
+| 4 | Community feedback and interaction | [Open design](https://www.figma.com/design/iL29eYExIk518SKPGYQyyO/Untitled?node-id=0-1&p=f&t=FNnu5mBHpyYCIJnL-0) | [@udaycodespace](https://github.com/udaycodespace) |
