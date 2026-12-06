@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./docs/assets/logo.svg" alt="CampusEventHub logo" width="160">
+  <img src="./docs/assets/logo.svg" alt="CampusEventHub logo" width="400">
 
   <p><strong>Where college events actually happen.</strong></p>
 
