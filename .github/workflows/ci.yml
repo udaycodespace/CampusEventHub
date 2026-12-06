@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: install
+        run: npm ci
+      - run: npm run lint
+        if: always() && steps.install.outcome == 'success'
+      - run: npm test
+        if: always() && steps.install.outcome == 'success'
+      - run: npm run build
+        if: always() && steps.install.outcome == 'success'
+      - run: npm run check:no-comments
+        if: always() && steps.install.outcome == 'success'

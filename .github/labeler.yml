@@ -1,0 +1,12 @@
+"area: api":
+  - changed-files:
+      - any-glob-to-any-file: apps/api/**
+"area: web":
+  - changed-files:
+      - any-glob-to-any-file: apps/web/**
+"area: scripts":
+  - changed-files:
+      - any-glob-to-any-file: scripts/**
+"area: github":
+  - changed-files:
+      - any-glob-to-any-file: .github/**

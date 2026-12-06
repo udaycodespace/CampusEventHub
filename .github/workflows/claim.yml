@@ -1,0 +1,207 @@
+name: claim
+
+on:
+  issue_comment:
+    types:
+      - created
+  schedule:
+    - cron: "0 9 * * *"
+
+permissions:
+  issues: write
+
+jobs:
+  claim-command:
+    if: github.event_name == 'issue_comment'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const issue = context.payload.issue;
+            if (!issue || issue.pull_request) return;
+            const command = (context.payload.comment.body || "").trim();
+            if (command !== "/claim" && command !== "/unclaim") return;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const issue_number = issue.number;
+            const login = context.payload.comment.user.login;
+            const labels = issue.labels.map((label) => label.name);
+            const statusLabels = ["needs triage", "available", "claimed", "stale"];
+            const reply = async (body) => {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            };
+            const updateIssue = async (assignees, status) => {
+              const nextLabels = labels.filter((label) => !statusLabels.includes(label));
+              nextLabels.push(status);
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number,
+                assignees,
+                labels: nextLabels,
+              });
+            };
+
+            if (command === "/unclaim") {
+              const assignedToCommenter = issue.assignees.some((assignee) => assignee.login === login);
+              const activeStatus = labels.some((label) => label === "claimed" || label === "stale");
+              if (!assignedToCommenter || !activeStatus) {
+                await reply(`@${login}, this issue is not actively claimed by you.`);
+                return;
+              }
+              const remainingAssignees = issue.assignees
+                .filter((assignee) => assignee.login !== login)
+                .map((assignee) => assignee.login);
+              await updateIssue(remainingAssignees, remainingAssignees.length ? "claimed" : "available");
+              await reply(remainingAssignees.length
+                ? `@${login}, your assignment was removed. The issue remains claimed by its other assignee.`
+                : `@${login}, you are unassigned and the issue is available again.`);
+              return;
+            }
+
+            if (issue.assignees.length) {
+              await reply(`@${login}, this issue is already assigned and is not available to claim.`);
+              return;
+            }
+            if (!labels.includes("available")) {
+              await reply(`@${login}, only issues labelled available can be claimed. Ask a maintainer to triage this issue first.`);
+              return;
+            }
+
+            const assignedIssues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: "open",
+              assignee: login,
+              per_page: 100,
+            });
+            const activeClaims = assignedIssues.filter((assignedIssue) =>
+              !assignedIssue.pull_request &&
+              assignedIssue.labels.some((label) => label.name === "claimed" || label.name === "stale")
+            );
+            if (activeClaims.length >= 2) {
+              await reply(`@${login}, you already have two active issue claims. Use /unclaim or finish one before claiming another.`);
+              return;
+            }
+            const activeGoodFirstIssues = activeClaims.filter((assignedIssue) =>
+              assignedIssue.labels.some((label) => label.name === "good first issue")
+            );
+            if (labels.includes("good first issue") && activeGoodFirstIssues.length >= 1) {
+              await reply(`@${login}, you can have only one active good first issue claim at a time.`);
+              return;
+            }
+
+            await updateIssue([login], "claimed");
+            await reply(`@${login}, you claimed issue #${issue_number}. If there is no linked open PR or activity for 7 days, the claim expires. You will receive a warning after 5 inactive days.`);
+
+  claim-expiry:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const day = 24 * 60 * 60 * 1000;
+            const botLogin = "github-actions[bot]";
+            const statusLabels = ["needs triage", "available", "claimed", "stale"];
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: "open",
+              per_page: 100,
+            });
+            const activeClaims = issues.filter((issue) =>
+              !issue.pull_request &&
+              issue.labels.some((label) => label.name === "claimed" || label.name === "stale")
+            );
+
+            for (const issue of activeClaims) {
+              if (!issue.assignees.length) continue;
+              const assignee = issue.assignees[0].login;
+              const events = await github.paginate(github.rest.issues.listEventsForTimeline, {
+                owner,
+                repo,
+                issue_number: issue.number,
+                per_page: 100,
+              });
+              const hasOpenLinkedPullRequest = events.some((event) =>
+                event.event === "cross-referenced" &&
+                event.source?.issue?.pull_request &&
+                event.source.issue.state === "open"
+              );
+              const currentLabels = issue.labels.map((label) => label.name);
+              const replaceStatus = async (assignees, status) => {
+                const nextLabels = currentLabels.filter((label) => !statusLabels.includes(label));
+                nextLabels.push(status);
+                await github.rest.issues.update({
+                  owner,
+                  repo,
+                  issue_number: issue.number,
+                  assignees,
+                  labels: nextLabels,
+                });
+              };
+
+              if (hasOpenLinkedPullRequest) {
+                if (currentLabels.includes("stale")) {
+                  await replaceStatus(issue.assignees.map((user) => user.login), "claimed");
+                }
+                continue;
+              }
+
+              const assignments = events
+                .filter((event) => event.event === "assigned" && event.assignee?.login === assignee)
+                .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at));
+              if (!assignments.length) continue;
+              const claimedAt = Date.parse(assignments[0].created_at);
+              const comments = await github.paginate(github.rest.issues.listComments, {
+                owner,
+                repo,
+                issue_number: issue.number,
+                per_page: 100,
+              });
+              const activityTimes = [
+                ...events
+                  .filter((event) =>
+                    event.actor?.login &&
+                    event.actor.login !== botLogin &&
+                    Date.parse(event.created_at) > claimedAt
+                  )
+                  .map((event) => Date.parse(event.created_at)),
+                ...comments
+                  .filter((comment) =>
+                    comment.user?.login !== botLogin &&
+                    Date.parse(comment.created_at) > claimedAt
+                  )
+                  .map((comment) => Date.parse(comment.created_at)),
+              ];
+              const lastActivityAt = activityTimes.reduce(
+                (latest, activityTime) => Math.max(latest, activityTime),
+                claimedAt
+              );
+              const inactiveDays = (Date.now() - lastActivityAt) / day;
+              const hasStaleLabel = currentLabels.includes("stale");
+
+              if (inactiveDays >= 7) {
+                await replaceStatus([], "available");
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: issue.number,
+                  body: `@${assignee}, this claim expired after 7 inactive days without a linked open pull request. The issue is available again.`,
+                });
+              } else if (inactiveDays >= 5 && !hasStaleLabel) {
+                await replaceStatus(issue.assignees.map((user) => user.login), "stale");
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: issue.number,
+                  body: `@${assignee}, this claim has had no activity or linked open pull request for 5 days. Please add an update or open a pull request before the 7-day limit.`,
+                });
+              } else if (inactiveDays < 5 && hasStaleLabel) {
+                await replaceStatus(issue.assignees.map((user) => user.login), "claimed");
+              }
+            }

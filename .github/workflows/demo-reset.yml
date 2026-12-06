@@ -1,0 +1,30 @@
+name: demo-reset
+
+on:
+  schedule:
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-database-reset
+  cancel-in-progress: false
+
+jobs:
+  reset-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Reset dedicated demo database
+        env:
+          DEMO_MONGO_URI: ${{ secrets.DEMO_MONGO_URI }}
+          DEMO_DB_HOST: ${{ vars.DEMO_DB_HOST }}
+          DEMO_SEED_ALLOWED: "true"
+        run: node scripts/seed-demo.mjs

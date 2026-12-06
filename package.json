@@ -1,0 +1,28 @@
+{
+  "name": "campus-event-hub",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "npm run test --workspace=backend",
+    "test:full": "npm run test:full --workspace=backend",
+    "lint": "npm run lint --workspace=frontend",
+    "build": "npm run build --workspace=frontend",
+    "seed": "npm run seed --workspace=backend",
+    "check:no-comments": "node scripts/check-no-comments.mjs"
+  },
+  "dependencies": {
+    "dotenv": "17.2.4"
+  },
+  "devDependencies": {
+    "espree": "10.4.0",
+    "mongodb-memory-server-core": "10.4.3",
+    "postcss": "8.5.6"
+  }
+}

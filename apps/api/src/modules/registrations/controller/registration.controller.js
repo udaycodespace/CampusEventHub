@@ -1,0 +1,14 @@
+export { registerForEvent } from "./registrationLifecycle.controller.js";
+export { getMyRegistrations } from "./registrationLifecycle.controller.js";
+export { cancelRegistration } from "./registrationLifecycle.controller.js";
+export { getEventRegistrations } from "./registrationManagement.controller.js";
+export { approveRegistration } from "./registrationManagement.controller.js";
+export { rejectRegistration } from "./registrationManagement.controller.js";
+export { markAttendance } from "./registrationManagement.controller.js";
+export { exportRegistrations } from "./registrationManagement.controller.js";
+export { getRegistrationStats } from "./registrationManagement.controller.js";
+export { getAllRegistrations } from "./registrationManagement.controller.js";
+export { getRegistrationById } from "./registrationManagement.controller.js";
+export { confirmWaitlist } from "./waitlist.controller.js";
+export { getWaitlistByEvent } from "./waitlist.controller.js";
+export { promoteNextWaitlistedRegistration } from "../service/registration.service.js";

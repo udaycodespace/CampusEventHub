@@ -1,0 +1,17 @@
+export { register } from "./authentication.controller.js";
+export { login } from "./authentication.controller.js";
+export { logout } from "./authentication.controller.js";
+export { verifyEmail } from "./authentication.controller.js";
+export { reportNotMe } from "./authentication.controller.js";
+export { resendVerification } from "./authentication.controller.js";
+export { deleteAccountByToken } from "./authentication.controller.js";
+export { getProfile } from "./profile.controller.js";
+export { updateProfile } from "./profile.controller.js";
+export { getAllStudentsForCollege } from "./profile.controller.js";
+export { approveUser } from "./userAdministration.controller.js";
+export { rejectUser } from "./userAdministration.controller.js";
+export { getPendingUsers } from "./userAdministration.controller.js";
+export { getPendingStudents } from "./userAdministration.controller.js";
+export { getAllUsers } from "./userAdministration.controller.js";
+export { getAllColleges } from "./userAdministration.controller.js";
+export { createStudent } from "./userAdministration.controller.js";

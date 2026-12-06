@@ -1,0 +1,27 @@
+name: pr-title
+
+on:
+  pull_request_target:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+
+permissions:
+  pull-requests: read
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        with:
+          script: |
+            const title = process.env.PR_TITLE || "";
+            const pattern = /^\[(bug|feature|docs|ux|a11y|tests|perf|refactor|chore)\] [a-z0-9-]+: .+ ./;
+            if (!pattern.test(title)) {
+              core.setFailed("Pull request title must match the required [type] area: action outcome format.");
+            }

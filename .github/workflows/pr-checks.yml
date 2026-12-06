@@ -1,0 +1,41 @@
+name: pr-checks
+
+on:
+  pull_request_target:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+
+permissions:
+  issues: read
+  pull-requests: read
+
+jobs:
+  pr-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const body = context.payload.pull_request.body || "";
+            const match = body.match(/\bCloses\s+#(\d+)\b/i);
+            if (!match) {
+              core.setFailed("The pull request body must include Closes #<number>.");
+              return;
+            }
+            const issue = await github.rest.issues.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: Number(match[1]),
+            });
+            if (issue.data.pull_request) {
+              core.setFailed("The Closes reference must point to an issue, not another pull request.");
+              return;
+            }
+            const author = context.payload.pull_request.user.login;
+            const assigned = issue.data.assignees.some((assignee) => assignee.login === author);
+            if (!assigned) {
+              core.setFailed(`Issue #${match[1]} must be assigned to the pull request author (@${author}).`);
+            }

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: CampusEventHub Discussions
+    url: https://github.com/udaycodespace/CampusEventHub/discussions
+    about: Ask questions and discuss ideas with the community
+  - name: Private vulnerability report
+    url: https://github.com/udaycodespace/CampusEventHub/security/advisories/new
+    about: Report a security vulnerability privately

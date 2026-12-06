@@ -1,0 +1,40 @@
+name: scheduled-jobs
+
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+    - cron: "17 * * * *"
+    - cron: "30 19 * * *"
+  workflow_dispatch:
+    inputs:
+      job_name:
+        description: Job name
+        required: true
+        type: choice
+        options:
+          - waitlist-cleanup
+          - reminders
+          - no-show
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-event-jobs
+  cancel-in-progress: false
+
+jobs:
+  run-job:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Call scheduled API job
+        env:
+          API_URL: ${{ vars.API_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SCHEDULED_CRON: ${{ github.event.schedule }}
+          DISPATCHED_JOB: ${{ inputs.job_name }}
+        run: node scripts/run-scheduled-job.mjs

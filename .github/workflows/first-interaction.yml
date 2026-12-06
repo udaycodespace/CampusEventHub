@@ -1,0 +1,23 @@
+name: first-interaction
+
+on:
+  issues:
+    types:
+      - opened
+  pull_request_target:
+    types:
+      - opened
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/first-interaction@v1
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          issue_message: Thank you for opening your first issue. A maintainer will review it and apply the appropriate labels.
+          pr_message: Thank you for your first pull request. Please make sure it links an assigned issue and follows the contribution checklist.

@@ -1,0 +1,60 @@
+- name: bug
+  color: d73a4a
+  description: Something is not working as expected
+- name: feature
+  color: a2eeef
+  description: A request for new functionality
+- name: docs
+  color: 0075ca
+  description: Documentation work
+- name: ux/ui
+  color: d4c5f9
+  description: User experience or interface work
+- name: accessibility
+  color: 0e8a16
+  description: Accessibility work
+- name: tests
+  color: 1d76db
+  description: Test coverage or test infrastructure
+- name: performance
+  color: fbca04
+  description: Performance work
+- name: refactor
+  color: cfd3d7
+  description: Internal changes that preserve behavior
+- name: chore
+  color: e4e669
+  description: Maintenance work
+- name: good first issue
+  color: 7057ff
+  description: A suitable first contribution
+- name: medium
+  color: 5319e7
+  description: A moderate effort issue
+- name: advanced
+  color: 6f42c1
+  description: An issue requiring deeper project knowledge
+- name: needs triage
+  color: ededed
+  description: Not yet reviewed by a maintainer
+- name: available
+  color: 0e8a16
+  description: Open for a contributor to claim
+- name: claimed
+  color: 1d76db
+  description: Assigned to an active contributor
+- name: stale
+  color: fbca04
+  description: Claimed without recent activity
+- name: "area: api"
+  color: 0052cc
+  description: Changes to apps/api
+- name: "area: web"
+  color: 5319e7
+  description: Changes to apps/web
+- name: "area: scripts"
+  color: 006b75
+  description: Changes to scripts
+- name: "area: github"
+  color: 1d76db
+  description: Changes to GitHub configuration
