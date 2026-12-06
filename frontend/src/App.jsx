@@ -192,7 +192,7 @@ function App() {
             path="/super_admin"
             element={<Navigate to="/superadmin" replace />}
           />
-          {/* Catch-all route for 404 */}
+          {                             }
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

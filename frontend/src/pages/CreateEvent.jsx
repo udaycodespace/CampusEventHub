@@ -120,7 +120,7 @@ const CreateEvent = () => {
             return;
         }
 
-        // Validate date ordering
+                                 
         if (form.registrationDeadline && form.startDate) {
             if (new Date(form.registrationDeadline) >= new Date(form.startDate)) {
                 toast.error("Registration deadline must be before the event start time.", { id: loadingToast });
@@ -206,7 +206,7 @@ const CreateEvent = () => {
     return (
         <DashboardLayout>
             <div className="max-w-6xl mx-auto space-y-8 animate-fade-in pb-16">
-                {/* Header Section */}
+                {                    }
                 <header className="rounded-3xl border border-slate-200 bg-white px-6 py-8 md:px-10 shadow-sm relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50/50 rounded-full blur-3xl -mr-32 -mt-32"></div>
                     <div className="relative flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
@@ -223,9 +223,9 @@ const CreateEvent = () => {
                 </header>
 
                 <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-8" autoComplete="off">
-                    {/* Left Column: Visual & Configuration */}
+                    {                                         }
                     <div className="lg:col-span-2 space-y-8">
-                        {/* 1. Visual Identity */}
+                        {                        }
                         <section className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6 group">
                             <div className="flex items-center gap-4">
                                 <div className="p-3 rounded-2xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
@@ -244,7 +244,7 @@ const CreateEvent = () => {
                             />
                         </section>
 
-                        {/* 2. Primary Configuration */}
+                        {                              }
                         <section className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-8 group">
                             <div className="flex items-center gap-4">
                                 <div className="p-3 rounded-2xl bg-slate-100 text-slate-700 group-hover:bg-slate-900 group-hover:text-white transition-all duration-300">
@@ -378,9 +378,9 @@ const CreateEvent = () => {
                         </section>
                     </div>
 
-                    {/* Right Column: Timeline & Authority */}
+                    {                                        }
                     <div className="space-y-8">
-                        {/* 4. Chronology Details */}
+                        {                           }
                         <section className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-8 sticky top-24">
                             <div className="flex items-center gap-4 pb-6 border-b border-slate-50">
                                 <div className="p-3 rounded-2xl bg-amber-50 text-amber-600">

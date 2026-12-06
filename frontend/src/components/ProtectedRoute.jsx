@@ -6,9 +6,9 @@ const ProtectedRoute = ({ children, role }) => {
   const { user, loading } = useAuth();
   const location = useLocation();
 
-  // DEBUG: Log user role and normalized role for troubleshooting
+                                                                 
   if (user) {
-    // eslint-disable-next-line no-console
+                                          
     console.log('[ProtectedRoute] user.role:', user.role, 'normalized:', normalizeRole(user.role));
   }
 
@@ -27,7 +27,7 @@ const ProtectedRoute = ({ children, role }) => {
 
   const normalizedUserRole = normalizeRole(user.role);
 
-  // SuperAdmin (admin) can only access an explicit allowlist.
+                                                              
   if (normalizedUserRole === 'admin') {
     const path = location.pathname;
     const superAdminAllowed = [
@@ -48,7 +48,7 @@ const ProtectedRoute = ({ children, role }) => {
     return children;
   }
 
-  // Check specific role requirement
+                                    
   if (role) {
     const normalizedRoles = Array.isArray(role) ? role.map(normalizeRole) : [normalizeRole(role)];
 
@@ -59,7 +59,7 @@ const ProtectedRoute = ({ children, role }) => {
     }
   }
 
-  // Handle unapproved College Admins
+                                     
   if (normalizedUserRole === 'college_admin' && !user.isApproved) {
     if (location.pathname !== '/admin') {
       return <Navigate to="/admin" replace />;

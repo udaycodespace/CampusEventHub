@@ -27,7 +27,7 @@ export const promoteNextWaitlistedRegistration = async (eventId) => {
     return null;
   }
 
-  // Auto-promote to confirmed registration when a seat opens.
+                                                              
   nextRegistration.status = "approved";
   nextRegistration.waitlistPosition = null;
   nextRegistration.confirmationDeadline = null;
@@ -78,8 +78,8 @@ const decrementParticipantsSafe = async (eventId, amount = 1) => {
   await event.save();
 };
 
-// MILESTONE 3 FEATURE START
-// Register for event via registration module endpoint.
+                            
+                                                       
 export const registerForEvent = catchAsync(async (req, res, next) => {
   const eventId = req.params.eventId || req.body.event_id;
   const { notes, customRequirements, customResponses } = req.body || {};
@@ -220,7 +220,7 @@ export const registerForEvent = catchAsync(async (req, res, next) => {
     },
   ]);
 
-  // Notify student via in-app + branded email
+                                              
   await notifyUser({
     recipientId: req.userId,
     type: "REGISTRATION_STATUS",
@@ -256,16 +256,16 @@ export const registerForEvent = catchAsync(async (req, res, next) => {
     data: { registration },
   });
 });
-// MILESTONE 3 FEATURE END
+                          
 
-// Get registrations for an event (College Admin who owns it OR SuperAdmin)
+                                                                           
 export const getEventRegistrations = catchAsync(async (req, res, next) => {
   const { eventId } = req.params;
 
   const event = await Event.findById(eventId);
   if (!event) return next(new AppError("Event not found", 404));
 
-  // Permission check
+                     
   if (req.userRole !== "admin" && event.createdBy.toString() !== req.userId.toString()) {
     return next(new AppError("Access denied. You can only view registrations for your own events.", 403));
   }
@@ -282,7 +282,7 @@ export const getEventRegistrations = catchAsync(async (req, res, next) => {
   });
 });
 
-// Get my registrations (Student)
+                                 
 export const getMyRegistrations = catchAsync(async (req, res, next) => {
   const registrations = await Registration.find({ user: req.userId })
     .populate({
@@ -299,7 +299,7 @@ export const getMyRegistrations = catchAsync(async (req, res, next) => {
   });
 });
 
-// Approve a single registration (College Admin or SuperAdmin)
+                                                              
 export const approveRegistration = catchAsync(async (req, res, next) => {
   const { id } = req.params;
 
@@ -309,7 +309,7 @@ export const approveRegistration = catchAsync(async (req, res, next) => {
 
   if (!registration) return next(new AppError("Registration not found", 404));
 
-  // Permission check
+                     
   const event = await Event.findById(registration.event._id);
   if (req.userRole !== "admin" && event.createdBy.toString() !== req.userId.toString()) {
     return next(new AppError("Access denied.", 403));
@@ -328,7 +328,7 @@ export const approveRegistration = catchAsync(async (req, res, next) => {
   registration.approvedBy = req.userId;
   await registration.save();
 
-  // Log action
+               
   await logAdminAction({
     action: "REGISTRATION_APPROVE",
     performedBy: req.userId,
@@ -338,7 +338,7 @@ export const approveRegistration = catchAsync(async (req, res, next) => {
     ipAddress: req.ip,
   });
 
-  // Notify student via in-app + branded email
+                                              
   await notifyUser({
     recipientId: registration.user._id,
     type: "REGISTRATION_STATUS",
@@ -365,7 +365,7 @@ export const approveRegistration = catchAsync(async (req, res, next) => {
   });
 });
 
-// Reject a registration (College Admin or SuperAdmin)
+                                                      
 export const rejectRegistration = catchAsync(async (req, res, next) => {
   const { id } = req.params;
   const { reason } = req.body;
@@ -392,7 +392,7 @@ export const rejectRegistration = catchAsync(async (req, res, next) => {
   registration.rejectedBy = req.userId;
   await registration.save();
 
-  // Decrement participant count
+                                
   if (previousStatus !== "waitlisted") {
     await decrementParticipantsSafe(registration.event._id, 1);
     await promoteNextWaitlistedRegistration(registration.event._id);
@@ -400,7 +400,7 @@ export const rejectRegistration = catchAsync(async (req, res, next) => {
     await resequenceWaitlist(registration.event._id);
   }
 
-  // Log
+        
   await logAdminAction({
     action: "REGISTRATION_REJECT",
     performedBy: req.userId,
@@ -410,7 +410,7 @@ export const rejectRegistration = catchAsync(async (req, res, next) => {
     ipAddress: req.ip,
   });
 
-  // Notify student via in-app + branded email
+                                              
   await notifyUser({
     recipientId: registration.user._id,
     type: "REGISTRATION_STATUS",
@@ -436,10 +436,10 @@ export const rejectRegistration = catchAsync(async (req, res, next) => {
   });
 });
 
-// Mark Attendance (College Admin or SuperAdmin)
+                                                
 export const markAttendance = catchAsync(async (req, res, next) => {
   const { id } = req.params;
-  const { status } = req.body; // 'attended' or 'no_show' or 'approved' (to undo)
+  const { status } = req.body;                                                   
 
   if (!["attended", "no_show", "approved"].includes(status)) {
     return next(new AppError("Invalid attendance status.", 400));
@@ -448,7 +448,7 @@ export const markAttendance = catchAsync(async (req, res, next) => {
   const registration = await Registration.findById(id).populate("event", "createdBy title");
   if (!registration) return next(new AppError("Registration not found", 404));
 
-  // Permission check
+                     
   if (req.userRole !== "admin" && registration.event.createdBy.toString() !== req.userId.toString()) {
     return next(new AppError("Access denied.", 403));
   }
@@ -467,7 +467,7 @@ export const markAttendance = catchAsync(async (req, res, next) => {
   });
 });
 
-// Export Registrations to CSV (College Admin or SuperAdmin)
+                                                            
 export const exportRegistrations = catchAsync(async (req, res, next) => {
   const { eventId } = req.params;
   const { format = "json" } = req.query;
@@ -475,7 +475,7 @@ export const exportRegistrations = catchAsync(async (req, res, next) => {
   const event = await Event.findById(eventId);
   if (!event) return next(new AppError("Event not found", 404));
 
-  // Permission check
+                     
   if (req.userRole !== "admin" && event.createdBy.toString() !== req.userId.toString()) {
     return next(new AppError("Access denied.", 403));
   }
@@ -507,7 +507,7 @@ export const exportRegistrations = catchAsync(async (req, res, next) => {
     });
   }
 
-  // Generate CSV string
+                        
   let csv = "First Name,Last Name,Email,Phone,ID,College,Status,Registration Date\n";
   rows.forEach((row) => {
     csv += `"${row.firstName}","${row.lastName}","${row.email}","${row.phone}","${row.officialId}","${row.college}","${row.status}","${new Date(row.registrationDate).toISOString()}"\n`;
@@ -518,11 +518,11 @@ export const exportRegistrations = catchAsync(async (req, res, next) => {
   res.status(200).send(csv);
 });
 
-// Cancel own registration (Student only - pending anytime, approved only if event not started)
+                                                                                               
 export const cancelRegistration = catchAsync(async (req, res, next) => {
   const { id } = req.params;
 
-  // Populate event if not already populated
+                                            
   const registration = await Registration.findById(req.params.id)
     .populate('event');
 
@@ -533,7 +533,7 @@ export const cancelRegistration = catchAsync(async (req, res, next) => {
     });
   }
 
-  // Block cancellation after event has started
+                                               
   if (Date.now() >= new Date(registration.event.startDate).getTime()) {
     return res.status(400).json({
       success: false,
@@ -552,7 +552,7 @@ export const cancelRegistration = catchAsync(async (req, res, next) => {
     });
   }
 
-  // Block cancellation if attendance already marked
+                                                    
   if (['attended', 'no_show'].includes(registration.status)) {
     return res.status(400).json({
       success: false,
@@ -567,12 +567,12 @@ export const cancelRegistration = catchAsync(async (req, res, next) => {
   if (wasWaitlisted) {
     await resequenceWaitlist(registration.event._id);
   } else {
-    // Decrement participant count and restore slot availability.
+                                                                 
     await decrementParticipantsSafe(registration.event._id, 1);
     await promoteNextWaitlistedRegistration(registration.event._id);
   }
 
-  // Remove from user's registered events
+                                         
   await User.findByIdAndUpdate(req.userId, { $pull: { registeredEvents: registration.event._id } });
 
   res.status(200).json({
@@ -581,8 +581,8 @@ export const cancelRegistration = catchAsync(async (req, res, next) => {
   });
 });
 
-// MILESTONE 3 FEATURE START
-// Registration analytics for event owner/admin.
+                            
+                                                
 export const getRegistrationStats = catchAsync(async (req, res, next) => {
   const { eventId } = req.params;
 
@@ -606,7 +606,7 @@ export const getRegistrationStats = catchAsync(async (req, res, next) => {
   });
 });
 
-// Super admin listing for all registrations.
+                                             
 export const getAllRegistrations = catchAsync(async (req, res, next) => {
   const { status, event_id, user_id, page = 1, limit = 20 } = req.query;
 
@@ -661,7 +661,7 @@ export const getAllRegistrations = catchAsync(async (req, res, next) => {
   });
 });
 
-// Single registration details with ownership/role checks.
+                                                          
 export const getRegistrationById = catchAsync(async (req, res, next) => {
   const registrationId = req.params.id;
 
@@ -707,8 +707,8 @@ export const getRegistrationById = catchAsync(async (req, res, next) => {
     data: { registration },
   });
 });
-// MILESTONE 3 FEATURE END
-// Confirm spot from waitlist
+                          
+                             
 export const confirmWaitlist = catchAsync(async (req, res, next) => {
   const { id } = req.params;
 
@@ -726,7 +726,7 @@ export const confirmWaitlist = catchAsync(async (req, res, next) => {
   return next(new AppError("Waitlist confirmations are automatic. You will be notified when promoted.", 400));
 });
 
-// GET /registrations/event/:eventId/waitlist
+                                             
 export const getWaitlistByEvent = catchAsync(async (req, res, next) => {
   const { eventId } = req.params;
   const event = await Event.findById(eventId);

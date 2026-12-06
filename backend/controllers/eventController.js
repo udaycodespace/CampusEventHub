@@ -9,22 +9,22 @@ import { logAdminAction } from "../utils/logger.js";
 import { notifyUser } from "../utils/notificationService.js";
 import { enrichEventWithLifecycle, enrichEventsWithLifecycle } from "../utils/lifecycleMapper.js";
 
-// Create a new event (College Admin only)
+                                          
 export const createEvent = catchAsync(async (req, res, next) => {
   const user = req.user;
   const collegeId = (req.userRole === "admin" && req.body.college) ? req.body.college : user.college;
 
-  // SECURITY: Whitelist allowed fields — prevent injection of isApproved, currentParticipants etc.
+                                                                                                   
   const { title, description, category, location, startDate, endDate, maxParticipants,
     registrationDeadline, requirements, dosAndDonts, participationRequirements, imageUrl, bannerImage,
     isTeamEvent, minTeamSize, maxTeamSize, participationMode, customCategory, audience } = req.body;
 
-  // Validate: Start date must be in the future
+                                               
   if (new Date(startDate) <= new Date()) {
     return next(new AppError("Event start date must be in the future.", 400));
   }
 
-  // Validate: Registration deadline must be before start date (if provided)
+                                                                            
   if (registrationDeadline && new Date(registrationDeadline) >= new Date(startDate)) {
     return next(new AppError("Registration deadline must be before the event start date.", 400));
   }
@@ -33,7 +33,7 @@ export const createEvent = catchAsync(async (req, res, next) => {
     return next(new AppError("maxParticipants must be greater than 0 when provided.", 400));
   }
 
-  // Duplicate check
+                    
   const duplicate = await Event.findOne({
     title,
     location,
@@ -51,12 +51,12 @@ export const createEvent = catchAsync(async (req, res, next) => {
     customCategory: category === "other" ? (customCategory || "") : "",
     college: collegeId,
     createdBy: req.userId,
-    isApproved: false, // Always require superadmin approval
-    status: "pending_approval", // Always pending until approved
-    currentParticipants: 0, // Always start at 0
+    isApproved: false,                                      
+    status: "pending_approval",                                 
+    currentParticipants: 0,                     
   });
 
-  // Log action
+               
   await logAdminAction({
     action: "EVENT_CREATE",
     performedBy: req.userId,
@@ -66,9 +66,9 @@ export const createEvent = catchAsync(async (req, res, next) => {
     ipAddress: req.ip,
   });
 
-  // If created by College Admin, notify SuperAdmins
+                                                    
   if (req.userRole === "college_admin") {
-    // In-app notification to ALL SuperAdmins
+                                             
     const superAdmins = await User.find({ role: "admin" }).select("email");
     superAdmins.forEach(async (admin) => {
       await notifyUser({
@@ -80,7 +80,7 @@ export const createEvent = catchAsync(async (req, res, next) => {
       });
     });
 
-    // Send email using branded template
+                                        
     try {
       const emailPromises = superAdmins.map(admin => {
         const tpl = EmailTemplates.newEventPending(event.title, user.college.name);
@@ -105,7 +105,7 @@ export const createEvent = catchAsync(async (req, res, next) => {
   });
 });
 
-// Approve an event (SuperAdmin only)
+                                     
 export const approveEvent = catchAsync(async (req, res, next) => {
   const { id } = req.params;
   const event = await Event.findById(id).populate("createdBy", "firstName lastName email");
@@ -115,12 +115,12 @@ export const approveEvent = catchAsync(async (req, res, next) => {
   }
 
   if (event.hasPendingUpdate) {
-    // Handling pending update approval
+                                       
     const updatedFields = event.pendingUpdate;
     const oldMaxParticipants = event.maxParticipants;
     const newMaxParticipants = updatedFields.maxParticipants;
 
-    // Compare and apply
+                        
     for (const key in updatedFields) {
       if (event[key] !== undefined) {
         event[key] = updatedFields[key];
@@ -134,20 +134,20 @@ export const approveEvent = catchAsync(async (req, res, next) => {
     event.lastApprovedData = event.toObject();
     await event.save();
 
-    // If capacity was increased, check if there are waitlisted students
+                                                                        
     if (newMaxParticipants > oldMaxParticipants) {
       const waitlistedCount = await Registration.countDocuments({ event: id, status: "waitlisted" });
       if (waitlistedCount > 0) {
-        // Find how many new spots were created
+                                               
         const newSpots = newMaxParticipants - oldMaxParticipants;
-        // Promote up to newSpots people
+                                        
         for (let i = 0; i < newSpots; i++) {
           await promoteNextWaitlistedRegistration(event._id);
         }
       }
     }
 
-    // Notify Admin
+                   
     await notifyUser({
       recipientId: event.createdBy._id,
       type: "REGISTRATION_STATUS",
@@ -163,7 +163,7 @@ export const approveEvent = catchAsync(async (req, res, next) => {
     });
   }
 
-  // Initial approval logic
+                           
   event.isApproved = true;
   event.isVisible = true;
   event.isActive = true;
@@ -171,7 +171,7 @@ export const approveEvent = catchAsync(async (req, res, next) => {
   event.lastApprovedData = event.toObject();
   await event.save();
 
-  // Log action
+               
   await logAdminAction({
     action: "EVENT_APPROVE",
     performedBy: req.userId,
@@ -181,7 +181,7 @@ export const approveEvent = catchAsync(async (req, res, next) => {
     ipAddress: req.ip,
   });
 
-  // Notify creator in-app
+                          
   await notifyUser({
     recipientId: event.createdBy._id,
     type: "EVENT_APPROVE",
@@ -190,7 +190,7 @@ export const approveEvent = catchAsync(async (req, res, next) => {
     link: `/manage-events`,
   });
 
-  // Notify creator via email
+                             
   try {
     const tpl = EmailTemplates.eventApproved(event.createdBy.firstName, event.title);
     sendEmail({ email: event.createdBy.email, ...tpl }).catch(err => console.error(err));
@@ -205,7 +205,7 @@ export const approveEvent = catchAsync(async (req, res, next) => {
   });
 });
 
-// Reject an event (SuperAdmin only)
+                                    
 export const rejectEvent = catchAsync(async (req, res, next) => {
   const { id } = req.params;
   const { reason } = req.body;
@@ -217,14 +217,14 @@ export const rejectEvent = catchAsync(async (req, res, next) => {
   }
 
   if (event.hasPendingUpdate) {
-    // Rejecting a pending update
+                                 
     event.hasPendingUpdate = false;
     event.pendingUpdate = null;
     event.pauseReason = null;
-    event.status = "approved"; // Keep enum-compatible live status
+    event.status = "approved";                                    
     await event.save();
 
-    // Notify creator
+                     
     await notifyUser({
       recipientId: event.createdBy._id,
       type: "EVENT_UPDATE",
@@ -249,11 +249,11 @@ export const rejectEvent = catchAsync(async (req, res, next) => {
     });
   }
 
-  // Initial rejection logic
-  // Soft delete or completely remove the unapproved event
+                            
+                                                          
   await Event.findByIdAndDelete(id);
 
-  // Log action
+               
   await logAdminAction({
     action: "EVENT_REJECT",
     performedBy: req.userId,
@@ -263,7 +263,7 @@ export const rejectEvent = catchAsync(async (req, res, next) => {
     ipAddress: req.ip,
   });
 
-  // Notify creator via email and in-app
+                                        
   await notifyUser({
     recipientId: event.createdBy._id,
     type: "EVENT_REJECT",
@@ -285,7 +285,7 @@ export const rejectEvent = catchAsync(async (req, res, next) => {
   });
 });
 
-// Register for an event (Student only Authority)
+                                                 
 export const registerForEvent = catchAsync(async (req, res, next) => {
   const { id } = req.params;
   const event = await Event.findById(id);
@@ -298,22 +298,22 @@ export const registerForEvent = catchAsync(async (req, res, next) => {
     return next(new AppError("This event is not open for registration", 400));
   }
 
-  // Check capacity
+                   
   if (event.maxParticipants === 0) {
     return next(new AppError("Registration is disabled for this event", 400));
   }
 
-  // Check deadline
+                   
   if (event.registrationDeadline && new Date() > event.registrationDeadline) {
     return next(new AppError("Registration deadline has passed", 400));
   }
 
-  // Prevent loophole: Check if event has already started
+                                                         
   if (new Date() > new Date(event.startDate)) {
     return next(new AppError("Registration closed. This event has already started.", 400));
   }
 
-  // Check if already registered
+                                
   const existingReg = await Registration.findOne({
     event: id,
     user: req.userId,
@@ -351,8 +351,8 @@ export const registerForEvent = catchAsync(async (req, res, next) => {
     });
   }
 
-  // Create Registration within a session or using atomic updates
-  // Step 1: Atomic increment of currentParticipants IF it's below max
+                                                                 
+                                                                      
   const updateQuery = { _id: id, isActive: true, isApproved: true };
   if (event.maxParticipants) {
     updateQuery.currentParticipants = { $lt: event.maxParticipants };
@@ -368,7 +368,7 @@ export const registerForEvent = catchAsync(async (req, res, next) => {
     return next(new AppError("Event reached capacity while you were registering. Please try another event.", 400));
   }
 
-  // Step 2: Create Registration
+                                
   let registration;
   try {
     registration = await Registration.create({
@@ -377,10 +377,10 @@ export const registerForEvent = catchAsync(async (req, res, next) => {
       college: updatedEvent.college,
       status: "approved",
       approvalDate: new Date(),
-      customRequirements: req.body.customResponses, // for custom requirements
+      customRequirements: req.body.customResponses,                           
     });
   } catch (err) {
-    // Rollback participant count if registration creation fails (e.g. duplicate)
+                                                                                 
     await Event.findByIdAndUpdate(id, { $inc: { currentParticipants: -1 } });
     if (err.code === 11000) {
       return next(new AppError("You are already registered for this event", 400));
@@ -388,10 +388,10 @@ export const registerForEvent = catchAsync(async (req, res, next) => {
     throw err;
   }
 
-  // Step 3: Sync to User
+                         
   await User.findByIdAndUpdate(req.userId, { $push: { registeredEvents: id } });
 
-  // Notify student
+                   
   await notifyUser({
     recipientId: req.userId,
     type: "REGISTRATION_STATUS",
@@ -409,7 +409,7 @@ export const registerForEvent = catchAsync(async (req, res, next) => {
   });
 });
 
-// Cancel an event (College Admin or SuperAdmin)
+                                                
 export const cancelEvent = catchAsync(async (req, res, next) => {
   const { id } = req.params;
   const { reason } = req.body;
@@ -417,7 +417,7 @@ export const cancelEvent = catchAsync(async (req, res, next) => {
   const event = await Event.findById(id);
   if (!event) return next(new AppError("Event not found", 404));
 
-  // Permission check
+                     
   if (req.userRole !== "admin" && event.createdBy.toString() !== req.userId.toString()) {
     return next(new AppError("Access denied. You can only cancel your own events.", 403));
   }
@@ -426,15 +426,15 @@ export const cancelEvent = catchAsync(async (req, res, next) => {
     return next(new AppError("Event is already cancelled.", 400));
   }
 
-  // Update status
+                  
   event.status = "cancelled";
-  event.isActive = false; // Effectively hides it from browse but keeps record
+  event.isActive = false;                                                     
   await event.save();
 
-  // Find all approved/pending registrants to notify
+                                                    
   const registrations = await Registration.find({ event: id }).populate("user", "email firstName");
 
-  // Log action
+               
   await logAdminAction({
     action: "EVENT_UPDATE",
     performedBy: req.userId,
@@ -444,9 +444,9 @@ export const cancelEvent = catchAsync(async (req, res, next) => {
     ipAddress: req.ip,
   });
 
-  // Bulk Notification
+                      
   registrations.forEach(async (reg) => {
-    // In-app
+             
     await notifyUser({
       recipientId: reg.user._id,
       type: "EVENT_UPDATE",
@@ -455,7 +455,7 @@ export const cancelEvent = catchAsync(async (req, res, next) => {
       link: "/student/dashboard",
     });
 
-    // Email
+            
     try {
       await sendEmail({
         email: reg.user.email,
@@ -480,7 +480,7 @@ export const cancelEvent = catchAsync(async (req, res, next) => {
   });
 });
 
-// Get all events with filtering options
+                                        
 export const getEvents = catchAsync(async (req, res, next) => {
   const {
     page = 1,
@@ -495,21 +495,21 @@ export const getEvents = catchAsync(async (req, res, next) => {
     sort,
   } = req.query;
 
-  // Build filter object
+                        
   const { scope } = req.query;
-  // Remove any user-specific creation date logic: all students see all live events regardless of when they or the event were created
+                                                                                                                                     
   const filter = { isActive: true, isApproved: true, isVisible: true };
 
   if (req.user && req.userRole === "admin") {
-    // SuperAdmin can see everything for management
+                                                   
     delete filter.isVisible;
     delete filter.isApproved;
     delete filter.isActive;
   } else if (!req.user) {
-    // Public/Unauthenticated: Only "all_colleges" events
+                                                         
     filter.audience = "all_colleges";
   } else if (req.userRole === "student") {
-    // Student: See all live events for their college and all_colleges, regardless of when the event or user was created
+                                                                                                                        
     const userCollegeId = req.user.college;
     if (scope === "my_college") {
       filter.college = userCollegeId;
@@ -526,7 +526,7 @@ export const getEvents = catchAsync(async (req, res, next) => {
     filter.college = req.user.college;
   }
 
-  // rest of existing filter logic continues below unchanged
+                                                            
   if (category) {
     filter.category = category;
   }
@@ -538,12 +538,12 @@ export const getEvents = catchAsync(async (req, res, next) => {
   if (status && status !== "all") {
     filter.status = status;
   } else if (!status && req.userRole !== "admin") {
-    // Default feed behavior for non-admins: show events that have not ended yet.
+                                                                                 
     filter.endDate = { $gte: new Date() };
   }
-  // if status is "all", we don't add status filter
+                                                   
 
-  // Date range filter
+                      
   if (startDate || endDate) {
     filter.startDate = {};
     if (startDate) {
@@ -554,9 +554,9 @@ export const getEvents = catchAsync(async (req, res, next) => {
     }
   }
 
-  // Availability filter (Task 17)
+                                  
   if (availability === "open") {
-    // Show events with spots OR open events (maxParticipants is null or 0)
+                                                                           
     filter.$and = filter.$and || [];
     filter.$and.push({
       $or: [
@@ -573,7 +573,7 @@ export const getEvents = catchAsync(async (req, res, next) => {
     });
   }
 
-  // Search filter (title and description)
+                                          
   if (search) {
     filter.$or = [
       { title: { $regex: search, $options: "i" } },
@@ -581,19 +581,19 @@ export const getEvents = catchAsync(async (req, res, next) => {
     ];
   }
 
-  // Pagination
+               
   const pageNum = parseInt(page);
   const limitNum = parseInt(limit);
   const skip = (pageNum - 1) * limitNum;
 
-  // Sort logic (Task 18)
+                         
   let sortObj = { startDate: 1 };
   if (sort === "newest") sortObj = { createdAt: -1 };
   else if (sort === "oldest") sortObj = { createdAt: 1 };
   else if (sort === "popularity") sortObj = { currentParticipants: -1 };
   else if (sort === "startDate") sortObj = { startDate: 1 };
 
-  // Get events
+               
   const events = await Event.find(filter)
     .populate("college", "name code")
     .populate("createdBy", "firstName lastName")
@@ -601,7 +601,7 @@ export const getEvents = catchAsync(async (req, res, next) => {
     .skip(skip)
     .limit(limitNum);
 
-  // Get total count for pagination
+                                   
   const total = await Event.countDocuments(filter);
 
   const enrichedEvents = enrichEventsWithLifecycle(events.map(e => e.toObject()));
@@ -618,7 +618,7 @@ export const getEvents = catchAsync(async (req, res, next) => {
   });
 });
 
-// Get single event by ID
+                         
 export const getEvent = catchAsync(async (req, res, next) => {
   const { id } = req.params;
 
@@ -640,7 +640,7 @@ export const getEvent = catchAsync(async (req, res, next) => {
   });
 });
 
-// Update event (College Admin who created it or System Admin)
+                                                              
 export const updateEvent = catchAsync(async (req, res, next) => {
   const { id } = req.params;
 
@@ -649,23 +649,23 @@ export const updateEvent = catchAsync(async (req, res, next) => {
     return next(new AppError("Event not found", 404));
   }
 
-  // Check permissions
+                      
   if (req.userRole !== "admin" && event.createdBy.toString() !== req.userId.toString()) {
     return next(new AppError("You can only manage your own events.", 403));
   }
 
-  // Prevent loophole: Setting maxParticipants lower than current participants
+                                                                              
   if (req.body.maxParticipants !== undefined && req.body.maxParticipants < event.currentParticipants) {
     return next(new AppError(`Cannot set max participants lower than current participants (${event.currentParticipants}).`, 400));
   }
 
-  // Detect critical changes to notify students
+                                               
   const criticalChange =
     (req.body.startDate && new Date(req.body.startDate).getTime() !== new Date(event.startDate).getTime()) ||
     (req.body.location && req.body.location !== event.location) ||
     (req.body.title && req.body.title !== event.title);
 
-  // SECURITY: Whitelist allowed update fields — prevent injecting isApproved, currentParticipants, createdBy etc
+                                                                                                                 
   const allowedFields = ["title", "description", "category", "customCategory", "location", "audience", "startDate", "endDate", "maxParticipants",
     "registrationDeadline", "requirements", "dosAndDonts", "participationRequirements", "bannerImage", "isTeamEvent",
     "minTeamSize", "maxTeamSize", "participationMode"];
@@ -675,7 +675,7 @@ export const updateEvent = catchAsync(async (req, res, next) => {
     if (req.body[key] !== undefined) sanitizedUpdate[key] = req.body[key];
   }
 
-  // If the event is already live (approved), we buffer the update
+                                                                  
   if (event.isApproved) {
     event.pendingUpdate = sanitizedUpdate;
     event.hasPendingUpdate = true;
@@ -683,7 +683,7 @@ export const updateEvent = catchAsync(async (req, res, next) => {
     event.pauseReason = "This event is paused while an update is under review.";
     await event.save();
 
-    // Notify SuperAdmin
+                        
     const superAdmins = await User.find({ role: "admin" });
     for (const admin of superAdmins) {
       await notifyUser({
@@ -695,7 +695,7 @@ export const updateEvent = catchAsync(async (req, res, next) => {
       });
     }
 
-    // Log action
+                 
     await logAdminAction({
       action: "EVENT_UPDATE_REQUEST",
       performedBy: req.userId,
@@ -711,7 +711,7 @@ export const updateEvent = catchAsync(async (req, res, next) => {
     });
   }
 
-  // If draft, apply directly
+                             
   event = await Event.findByIdAndUpdate(
     id,
     sanitizedUpdate,
@@ -721,7 +721,7 @@ export const updateEvent = catchAsync(async (req, res, next) => {
     { path: "createdBy", select: "firstName lastName email" },
   ]);
 
-  // Log action
+               
   await logAdminAction({
     action: "EVENT_UPDATE",
     performedBy: req.userId,
@@ -737,7 +737,7 @@ export const updateEvent = catchAsync(async (req, res, next) => {
   });
 });
 
-// Delete event (College Admin who created it or System Admin)
+                                                              
 export const deleteEvent = catchAsync(async (req, res, next) => {
   const { id } = req.params;
 
@@ -746,15 +746,15 @@ export const deleteEvent = catchAsync(async (req, res, next) => {
     return next(new AppError("Event not found", 404));
   }
 
-  // Check permissions
+                      
   if (req.userRole !== "admin" && event.createdBy.toString() !== req.userId.toString()) {
     return next(new AppError("You can only delete your own events.", 403));
   }
 
-  // Soft delete by setting isActive to false
+                                             
   await Event.findByIdAndUpdate(id, { isActive: false, status: "cancelled" });
 
-  // Notify registered students
+                               
   try {
     const registrations = await Registration.find({ event: id }).populate("user", "email firstName");
     registrations.forEach(async (reg) => {
@@ -763,7 +763,7 @@ export const deleteEvent = catchAsync(async (req, res, next) => {
     });
   } catch (e) { console.error("Deletion notification failed", e); }
 
-  // Notify SuperAdmin
+                      
   if (req.userRole !== 'admin') {
     const superAdmins = await User.find({ role: "admin" }).select("email");
     superAdmins.forEach(async (admin) => {
@@ -783,7 +783,7 @@ export const deleteEvent = catchAsync(async (req, res, next) => {
   });
 });
 
-// Get events created by the current user (College Admin)
+                                                         
 export const getMyEvents = catchAsync(async (req, res, next) => {
   const {
     page = 1,
@@ -791,7 +791,7 @@ export const getMyEvents = catchAsync(async (req, res, next) => {
     status,
   } = req.query;
 
-  // Build filter object
+                        
   const filter = {
     createdBy: req.userId,
     isActive: true
@@ -801,19 +801,19 @@ export const getMyEvents = catchAsync(async (req, res, next) => {
     filter.status = status;
   }
 
-  // Pagination
+               
   const pageNum = parseInt(page);
   const limitNum = parseInt(limit);
   const skip = (pageNum - 1) * limitNum;
 
-  // Get events
+               
   const events = await Event.find(filter)
     .populate("college", "name code")
     .sort({ createdAt: -1 })
     .skip(skip)
     .limit(limitNum);
 
-  // Get total count
+                    
   const total = await Event.countDocuments(filter);
 
   res.status(200).json({
@@ -870,7 +870,7 @@ export const resumeEvent = catchAsync(async (req, res, next) => {
     return next(new AppError("Event is not paused.", 400));
   }
 
-  // Keep status enum-safe and let UI derive temporal state from dates.
+                                                                       
   event.status = "approved";
 
   event.isActive = true;
@@ -888,7 +888,7 @@ export const resumeEvent = catchAsync(async (req, res, next) => {
   res.status(200).json({ success: true, message: "Event resumed.", data: { event } });
 });
 
-// Get all pending events (SuperAdmin only)
+                                           
 export const getPendingEvents = catchAsync(async (req, res, next) => {
   const events = await Event.find({ isApproved: false, isActive: true })
     .populate("college", "name code")

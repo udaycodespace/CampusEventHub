@@ -5,7 +5,7 @@ import { authenticate, isSuperAdmin, sameCollegeOrAdmin } from "../middleware/au
 
 const router = express.Router();
 
-// Get all colleges (public)
+                            
 router.get("/", async (req, res) => {
   try {
     const { page = 1, limit = 10, search } = req.query;
@@ -47,7 +47,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// Get college by ID (public)
+                             
 router.get("/:id", async (req, res) => {
   try {
     const college = await College.findById(req.params.id);
@@ -74,7 +74,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// Check if a college has an active admin
+                                         
 router.get("/:id/has-active-admin", async (req, res) => {
   try {
     const adminExists = await User.exists({
@@ -98,7 +98,7 @@ router.get("/:id/has-active-admin", async (req, res) => {
   }
 });
 
-// Create new college (SuperAdmin authority)
+                                            
 router.post("/", authenticate, isSuperAdmin, async (req, res) => {
   try {
     const {
@@ -113,7 +113,7 @@ router.post("/", authenticate, isSuperAdmin, async (req, res) => {
       establishedYear,
     } = req.body;
 
-    // Validate required fields
+                               
     if (!name || !code || !email) {
       return res.status(400).json({
         success: false,
@@ -121,7 +121,7 @@ router.post("/", authenticate, isSuperAdmin, async (req, res) => {
       });
     }
 
-    // Check if college already exists
+                                      
     const existingCollege = await College.findOne({
       $or: [{ email }, { code }],
     });
@@ -163,7 +163,7 @@ router.post("/", authenticate, isSuperAdmin, async (req, res) => {
   }
 });
 
-// Update college (Management authority)
+                                        
 router.put("/:id", authenticate, isSuperAdmin, async (req, res) => {
   try {
     const {
@@ -220,7 +220,7 @@ router.put("/:id", authenticate, isSuperAdmin, async (req, res) => {
   }
 });
 
-// Delete college (SuperAdmin authority)
+                                        
 router.delete("/:id", authenticate, isSuperAdmin, async (req, res) => {
   try {
     const college = await College.findByIdAndDelete(req.params.id);
@@ -232,7 +232,7 @@ router.delete("/:id", authenticate, isSuperAdmin, async (req, res) => {
       });
     }
 
-    // Optionally, you might want to deactivate users associated with this college
+                                                                                  
     await User.updateMany(
       { college: req.params.id },
       { isActive: false }
@@ -251,7 +251,7 @@ router.delete("/:id", authenticate, isSuperAdmin, async (req, res) => {
   }
 });
 
-// Get users by college (college admin or system admin)
+                                                       
 router.get("/:collegeId/users", authenticate, sameCollegeOrAdmin, async (req, res) => {
   try {
     const { page = 1, limit = 10, role, search } = req.query;

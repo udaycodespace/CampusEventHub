@@ -133,12 +133,12 @@ const userSchema = new mongoose.Schema({
   },
 });
 
-// Update the updatedAt field and ensure admin status before saving
-// Hash password before saving
+                                                                   
+                              
 userSchema.pre("save", async function () {
   this.updatedAt = Date.now();
 
-  // Handle role-based defaults only on creation
+                                                
   if (this.isNew) {
     if (this.role === "admin") {
       this.isApproved = true;
@@ -153,7 +153,7 @@ userSchema.pre("save", async function () {
     }
   }
 
-  // Only hash password if it's new or modified
+                                               
   if (!this.isModified("password")) return;
 
   try {
@@ -164,34 +164,34 @@ userSchema.pre("save", async function () {
   }
 });
 
-// Virtual for full name
+                        
 userSchema.virtual("fullName").get(function () {
   return `${this.firstName} ${this.lastName}`;
 });
 
-// Method to generate JWT
+                         
 userSchema.methods.generateToken = function () {
   return jwt.sign({ userId: this._id, role: this.role }, process.env.JWT_SECRET, {
     expiresIn: "7d",
   });
 };
 
-// Method to check if user is college admin
+                                           
 userSchema.methods.isCollegeAdmin = function () {
   return this.role === "college_admin";
 };
 
-// Method to check if user is system admin
+                                          
 userSchema.methods.isSystemAdmin = function () {
   return this.role === "admin";
 };
 
-// Method to check if user is student
+                                     
 userSchema.methods.isStudent = function () {
   return this.role === "student";
 };
 
-// Method to verify password
+                            
 userSchema.methods.comparePassword = async function (candidatePassword) {
   return await bcrypt.compare(candidatePassword, this.password);
 };

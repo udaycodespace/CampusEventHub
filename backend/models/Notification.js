@@ -9,7 +9,7 @@ const notificationSchema = new mongoose.Schema({
     sender: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",
-        // Null for system notifications
+                                        
     },
     type: {
         type: String,
@@ -44,7 +44,7 @@ const notificationSchema = new mongoose.Schema({
         required: true,
     },
     link: {
-        type: String, // UI link to redirect user
+        type: String,                            
     },
     isRead: {
         type: Boolean,

@@ -17,7 +17,7 @@ const seedData = async () => {
     await mongoose.connect(process.env.MONGO_URI);
     console.log("Connected to MongoDB successfully");
 
-    // Clear all collections to ensure a clean state
+                                                    
     await Promise.all([
       User.deleteMany({}),
       College.deleteMany({}),
@@ -29,7 +29,7 @@ const seedData = async () => {
     ]);
     console.log("Cleared existing data (users, colleges, events, registrations, notifications, feedback, comments)");
 
-    // ─── Super Admin Only ──────────────────────────────────────────────────────
+                                                                                  
     const admin = await User.create({
       username: "superadmin",
       email: "229x1a2856@gprec.ac.in",

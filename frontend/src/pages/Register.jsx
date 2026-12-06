@@ -39,7 +39,7 @@ const Register = () => {
     section: "",
   });
 
-  // Default details for student and admin
+                                          
   const defaultStudent = {
     username: "uday.s",
     fullName: "SOMAPURAM UDAY",
@@ -165,7 +165,7 @@ const Register = () => {
       return;
     }
 
-    // Allow student to proceed if custom college name is provided (no admin/college exists)
+                                                                                            
     if (
       (!form.collegeId && !form.customCollegeName.trim()) ||
       (form.collegeId === "custom" && !form.customCollegeName.trim())
@@ -332,7 +332,7 @@ const Register = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 px-6 py-10 text-slate-900 md:px-8 flex items-center justify-center relative">
-      {/* Top left: Student default (circle) */}
+      {                                        }
       <button
         type="button"
         className="absolute top-6 left-6 z-50 flex items-center justify-center h-10 w-10 rounded-full bg-indigo-100 border border-indigo-200 cursor-pointer shadow hover:bg-indigo-200"
@@ -341,7 +341,7 @@ const Register = () => {
       >
         <User className="h-6 w-6 text-indigo-600" />
       </button>
-      {/* Top right: Admin default (triangle) */}
+      {                                         }
       <button
         type="button"
         className="absolute top-6 right-6 z-50 flex items-center justify-center h-10 w-10 rounded-full bg-emerald-100 border border-emerald-200 cursor-pointer shadow hover:bg-emerald-200"
@@ -351,7 +351,7 @@ const Register = () => {
         <Triangle className="h-6 w-6 text-emerald-600" />
       </button>
       <div className="w-full max-w-xl rounded-3xl border border-slate-200 bg-white p-8 shadow-sm md:p-10">
-        {/* Universal Heading and Subheading */}
+        {                                      }
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-semibold tracking-tight text-slate-950">Create your account</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">
@@ -360,7 +360,7 @@ const Register = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Account type at the top */}
+          {                             }
           <FormInput
             label="Account type"
             icon={ChevronDown}
@@ -380,7 +380,7 @@ const Register = () => {
             <option value="college_admin">College Admin</option>
           </FormInput>
 
-          {/* Common Fields */}
+          {                   }
           <FormInput
             label="Username"
             icon={User}
@@ -424,7 +424,7 @@ const Register = () => {
             autoComplete="tel"
           />
 
-          {/* College selection */}
+          {                       }
           <div>
             <label className="mb-2 block text-sm font-semibold text-slate-700">
               College <span className="text-rose-500">*</span>
@@ -498,7 +498,7 @@ const Register = () => {
             />
           )}
 
-          {/* Dynamic Fields: only show after account type is selected */}
+          {                                                              }
           {form.role === "student" && (
             <>
               <FormInput
@@ -539,7 +539,7 @@ const Register = () => {
             />
           )}
 
-          {/* Password fields */}
+          {                     }
           <div className="grid grid-cols-1 gap-5 border-t border-slate-200 pt-5 md:grid-cols-2">
             <FormInput
               label="Password"
@@ -563,7 +563,7 @@ const Register = () => {
             />
           </div>
 
-          {/* CTA Section */}
+          {                 }
           <button
             type="submit"
             disabled={isSubmitting}
@@ -592,7 +592,7 @@ const Register = () => {
           </div>
         </form>
 
-        {/* Footer */}
+        {            }
         <p className="mt-6 text-center text-xs leading-6 text-slate-500">
           By creating an account, you agree to our{" "}
           <Link to="/policies" className="font-medium text-indigo-600 hover:text-indigo-700">

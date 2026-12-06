@@ -62,7 +62,7 @@ const CollegeAdminDashboard = () => {
   const [studentsLoading, setStudentsLoading] = useState(false);
   const [studentSearch, setStudentSearch] = useState("");
   const [studentStatusFilter, setStudentStatusFilter] = useState("all");
-    // Fetch all students for this college
+                                          
     const fetchAllStudents = async () => {
       try {
         setStudentsLoading(true);
@@ -88,7 +88,7 @@ const CollegeAdminDashboard = () => {
   const [eventStatusFilter, setEventStatusFilter] = useState("all");
   const [expandedFeedbackId, setExpandedFeedbackId] = useState(null);
 
-  // Rejection Modal State
+                          
   const [rejectionModal, setRejectionModal] = useState({ show: false, id: null, type: null });
   const [rejectionReason, setRejectionReason] = useState("");
   const [rejectionLoading, setRejectionLoading] = useState(false);
@@ -202,7 +202,7 @@ const CollegeAdminDashboard = () => {
       setRejectionLoading(false);
     }
   };
-  // Filtered students for all-students view
+                                            
   const filteredAllStudents = allStudents.filter((student) => {
     const haystack = `${student.firstName || ""} ${student.lastName || ""} ${student.email || ""}`.toLowerCase();
     const status = student.accountStatus;
@@ -411,7 +411,7 @@ const CollegeAdminDashboard = () => {
   return (
     <DashboardLayout pendingRegistrations={pendingRegistrations.length} pendingStudents={pendingStudents.length}>
       <div className="max-w-7xl mx-auto space-y-8 relative">
-        {/* Admin Header */}
+        {                  }
         <header className="flex flex-col gap-3 pb-5 border-b border-slate-200">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
@@ -739,7 +739,7 @@ const CollegeAdminDashboard = () => {
 
         {activeTab === 'approvals' && (
           <div className="space-y-10">
-            {/* Pending Students Section (as before, but visually distinct) */}
+            {                                                                 }
             <section className="admin-panel overflow-hidden border-2 border-amber-200 bg-amber-50/20">
               <div className="px-6 py-5 border-b border-amber-100 bg-amber-50/40 flex justify-between items-center">
                 <div className="flex flex-col">
@@ -805,7 +805,7 @@ const CollegeAdminDashboard = () => {
               </div>
             </section>
 
-            {/* All Students Section */}
+            {                          }
             <section className="admin-panel overflow-hidden">
               <div className="px-6 py-5 border-b border-slate-200 bg-slate-50/70 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
                 <div className="flex flex-col">
@@ -881,7 +881,7 @@ const CollegeAdminDashboard = () => {
                           {student.accountStatus === "rejected" && (
                             <span className="inline-flex rounded-lg border border-rose-200 bg-rose-50 px-2 py-1 text-xs font-semibold text-rose-700">Rejected</span>
                           )}
-                          {/* Only show actions for pending students */}
+                          {                                            }
                           {student.accountStatus === "pending_approval" && (
                             <>
                               <button onClick={() => handlePendingStudentAction(student._id, "approve")} className="px-3 py-2 bg-slate-900 text-white text-xs font-semibold rounded-lg hover:bg-slate-800 transition-colors">
@@ -1287,7 +1287,7 @@ const CollegeAdminDashboard = () => {
           </div>
         )}
 
-        {/* Rejection Modal */}
+        {                     }
         {rejectionModal.show && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md animate-fade-in">
             <div className="bg-white w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100 animate-scale-up">

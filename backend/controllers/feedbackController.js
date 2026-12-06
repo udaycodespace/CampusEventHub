@@ -70,7 +70,7 @@ export const submitFeedback = catchAsync(async (req, res, next) => {
     return next(new AppError("Event not found", 404));
   }
 
-  // Feedback is allowed only after event completion and within 30 days of event end.
+                                                                                     
   if (event.endDate) {
     const now = new Date();
     const eventEndDate = new Date(event.endDate);

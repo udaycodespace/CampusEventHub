@@ -1,6 +1,6 @@
-// Get all students for a college (for college admin)
+                                                     
 export const getAllStudentsForCollege = catchAsync(async (req, res, next) => {
-    // Only for college_admins
+                              
     if (!req.user || req.user.role !== "college_admin" || !req.user.college) {
         return next(new AppError("Unauthorized", 403));
     }
@@ -33,7 +33,7 @@ const logAuth = (level, message, meta = {}) => {
     writer(JSON.stringify(payload));
 };
 
-// Helper function to send in-app notification
+                                              
 const sendInAppNotification = async (userId, title, message, type = "info") => {
     try {
         await Notification.create({
@@ -51,13 +51,13 @@ const sendInAppNotification = async (userId, title, message, type = "info") => {
     }
 };
 
-// Register a new user
+                      
 export const register = catchAsync(async (req, res, next) => {
     const { email, password, collegeId, customCollegeName, firstName, lastName, phone, officialId, role, username } = req.body;
 
     const assignedRole = role === "college_admin" ? "college_admin" : "student";
 
-    // 1. Uniqueness checks
+                           
     const existingEmail = await User.findOne({ email: email.toLowerCase() });
     if (existingEmail) return res.status(400).json({ success: false, message: "Email already registered" });
 
@@ -67,14 +67,14 @@ export const register = catchAsync(async (req, res, next) => {
     const existingStaffId = await User.findOne({ officialId });
     if (existingStaffId) return res.status(400).json({ success: false, message: "Staff ID already registered" });
 
-    // 2. Cooling period check
+                              
     const blockedUser = await User.findOne({
         email: email.toLowerCase(),
         notMeCoolingUntil: { $gt: Date.now() }
     });
     if (blockedUser) return res.status(400).json({ success: false, message: "Try again after 24 hours" });
 
-    // 3. Student-specific validation
+                                     
     let resolvedCollegeId = collegeId;
     if (assignedRole === "student") {
         if (!collegeId && !customCollegeName?.trim()) {
@@ -82,9 +82,9 @@ export const register = catchAsync(async (req, res, next) => {
         }
     }
 
-    // 4. Create User
+                     
     const token = crypto.randomBytes(32).toString("hex");
-    const tokenExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
+    const tokenExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000);            
 
     const newUser = new User({
         username: username || email.split("@")[0] + Math.floor(Math.random() * 1000),
@@ -107,13 +107,13 @@ export const register = catchAsync(async (req, res, next) => {
 
     await newUser.save();
 
-    // 5. Email logic: Waitlist scenario (student, custom college)
+                                                                  
     const baseUrl = process.env.FRONTEND_URL?.split(",")[0] || "http://localhost:5173";
     const verifyUrl = `${baseUrl}/verify-email/${token}`;
     const reportLink = `${baseUrl}/not-me?email=${encodeURIComponent(newUser.email)}`;
 
     if (assignedRole === "student" && (!collegeId && customCollegeName?.trim())) {
-        // Waitlist: do NOT send verification email, send waitlist info mail instead
+                                                                                    
         try {
             const tpl = {
                 subject: "You're on the waitlist — CampusEventHub",
@@ -132,7 +132,7 @@ export const register = catchAsync(async (req, res, next) => {
         });
     }
 
-    // Default: send verification email
+                                       
     try {
         const tpl = EmailTemplates.onboarding(firstName, verifyUrl, reportLink);
         await sendEmail({ email: newUser.email, ...tpl });
@@ -171,7 +171,7 @@ export const register = catchAsync(async (req, res, next) => {
     });
 });
 
-// Login user
+             
 export const login = catchAsync(async (req, res, next) => {
     const { email, password } = req.body;
     const sanitizedEmail = email?.trim().toLowerCase();
@@ -184,7 +184,7 @@ export const login = catchAsync(async (req, res, next) => {
     const isMatch = await user.comparePassword(password);
     if (!isMatch) return next(new AppError("Invalid email or password", 401));
 
-    // Enforce verification chain
+                                 
     if (!user.isVerified) {
         return res.status(401).json({
             success: false,
@@ -231,7 +231,7 @@ export const login = catchAsync(async (req, res, next) => {
     sendToken(user, 200, res);
 });
 
-// Logout
+         
 export const logout = (req, res) => {
     res.cookie("token", "loggedout", {
         expires: new Date(Date.now() + 10 * 1000),
@@ -240,7 +240,7 @@ export const logout = (req, res) => {
     res.status(200).json({ success: true, message: "Logged out successfully" });
 };
 
-// Verify Email
+               
 export const verifyEmail = catchAsync(async (req, res, next) => {
     const { token } = req.params;
 
@@ -261,20 +261,20 @@ export const verifyEmail = catchAsync(async (req, res, next) => {
     user.emailVerificationExpires = undefined;
     await user.save();
 
-    // Notify Admins
+                    
     if (user.role === "college_admin") {
-        // Notify SuperAdmin
+                            
         const superAdmins = await User.find({ role: "admin" });
         for (const sa of superAdmins) {
             await sendInAppNotification(sa._id, "New Admin Signup", `Admin ${user.firstName} from ${user.pendingCollegeName} is waiting for review.`, "USER_SIGNUP");
         }
     } else if (user.role === "student") {
-        // Notify College Admin
+                               
         const collegeAdmins = await User.find({ role: "college_admin", college: user.college, isApproved: true });
         for (const ca of collegeAdmins) {
             await sendInAppNotification(ca._id, "New Student Signup", `Student ${user.firstName} is waiting for review.`, "USER_SIGNUP");
         }
-        // Send pending approval email to student
+                                                 
         try {
             const tpl = EmailTemplates.studentPendingAdminApproval(user.firstName);
             await sendEmail({ email: user.email, ...tpl });
@@ -293,7 +293,7 @@ export const verifyEmail = catchAsync(async (req, res, next) => {
     });
 });
 
-// Report "Not Me"
+                  
 export const reportNotMe = catchAsync(async (req, res, next) => {
     const { email, reason } = req.body;
     if (!email) return next(new AppError("Email required", 400));
@@ -325,7 +325,7 @@ export const reportNotMe = catchAsync(async (req, res, next) => {
     }
 });
 
-// Approve User
+               
 export const approveUser = catchAsync(async (req, res, next) => {
     const user = await User.findById(req.params.id);
     if (!user) return next(new AppError("User not found", 404));
@@ -343,7 +343,7 @@ export const approveUser = catchAsync(async (req, res, next) => {
                 const newCollege = await College.create({
                     name: user.pendingCollegeName.trim(),
                     code: uniqueCode,
-                    email: user.email, // Use admin's email as college email for now
+                    email: user.email,                                              
                     isActive: true,
                     createdAt: new Date()
                 });
@@ -360,18 +360,18 @@ export const approveUser = catchAsync(async (req, res, next) => {
 
     await user.populate("college", "name code");
 
-    // Send Email
+                 
     const tpl = EmailTemplates.adminApproved(user.firstName, user.college?.name || "the platform");
     await sendEmail({ email: user.email, ...tpl });
 
-    // In-app Notification
+                          
     const notifType = user.role === "college_admin" ? "ADMIN_APPROVE" : "STUDENT_APPROVE";
     await sendInAppNotification(user._id, "Account Approved", "Your account has been approved. You can now log in.", notifType);
 
     res.status(200).json({ success: true, message: "User approved successfully" });
 });
 
-// Reject User
+              
 export const rejectUser = catchAsync(async (req, res, next) => {
     const { reason } = req.body;
     if (!reason || reason.trim().length < 10) {
@@ -389,18 +389,18 @@ export const rejectUser = catchAsync(async (req, res, next) => {
         );
     }
 
-    // Update User Status
+                         
     user.accountStatus = "rejected";
     user.isActive = false;
     user.isApproved = false;
     user.rejectionReason = reason.trim();
     await user.save();
 
-    // Send Email
+                 
     const tpl = EmailTemplates.adminRejected(user.firstName, reason.trim());
     await sendEmail({ email: user.email, ...tpl });
 
-    // Send Notification
+                        
     const notifType = user.role === "college_admin" ? "ADMIN_REJECT" : "STUDENT_REJECT";
     await sendInAppNotification(
         user._id,
@@ -412,7 +412,7 @@ export const rejectUser = catchAsync(async (req, res, next) => {
     res.status(200).json({ success: true, message: "User rejected successfully." });
 });
 
-// Resend Verification
+                      
 export const resendVerification = catchAsync(async (req, res, next) => {
     const { email } = req.body;
     const user = await User.findOne({ email: email.toLowerCase(), isVerified: false });
@@ -466,7 +466,7 @@ export const updateProfile = catchAsync(async (req, res, next) => {
     user.phone = phone || user.phone;
     user.officialId = officialId || user.officialId;
 
-    // If sensitive data changed, require re-approval
+                                                     
     if (user.role === "college_admin" && (firstName || lastName || phone || officialId)) {
         user.isApproved = false;
         user.isActive = false;
@@ -509,18 +509,18 @@ export const getAllColleges = catchAsync(async (req, res, next) => {
     res.status(200).json({ success: true, data: { colleges } });
 });
 
-/**
- * Create a student directly (Admin/College Admin only)
- */
+   
+                                                       
+   
 export const createStudent = catchAsync(async (req, res, next) => {
     const { firstName, lastName, email, password, college: bodyCollegeId, phone, officialId, username } = req.body;
 
-    // Check if user already exists
+                                   
     const existingUser = await User.findOne({ email: email.toLowerCase() });
     if (existingUser) return next(new AppError("User with this email already exists", 400));
 
     let targetCollegeId = bodyCollegeId;
-    // If college_admin, force THEIR college
+                                            
     if (req.userRole === "college_admin") {
         targetCollegeId = req.user.college;
     }
@@ -552,9 +552,9 @@ export const createStudent = catchAsync(async (req, res, next) => {
     });
 });
 
-/**
- * Delete account via verification token (Not Me link)
- */
+   
+                                                      
+   
 export const deleteAccountByToken = catchAsync(async (req, res, next) => {
     const { token } = req.params;
 

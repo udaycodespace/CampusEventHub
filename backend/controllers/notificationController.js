@@ -19,7 +19,7 @@ const buildMessage = (type, details) => {
 };
 
 export const getMyNotifications = catchAsync(async (req, res) => {
-    // If superadmin requesting activity feed
+                                             
     if (req.query.role === 'admin' && req.user.role === 'admin') {
         const allowedTypes = [
             "EVENT_CREATE", "EVENT_APPROVE", "EVENT_REJECT",

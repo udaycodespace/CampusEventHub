@@ -4,13 +4,13 @@ import sendEmail, { EmailTemplates } from "../utils/emailService.js";
 import catchAsync from "../utils/catchAsync.js";
 import AppError from "../utils/appError.js";
 
-// Request password reset
+                         
 export const requestPasswordReset = catchAsync(async (req, res, next) => {
   const { email } = req.body;
 
   const user = await User.findOne({ email });
 
-  // Security Best Practice: Don't leak registered emails
+                                                         
   if (!user) {
     return res.status(200).json({
       success: true,
@@ -19,7 +19,7 @@ export const requestPasswordReset = catchAsync(async (req, res, next) => {
   }
 
   const resetToken = crypto.randomBytes(32).toString("hex");
-  const resetTokenExpiry = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+  const resetTokenExpiry = new Date(Date.now() + 60 * 60 * 1000);          
 
   user.passwordResetToken = resetToken;
   user.passwordResetExpires = resetTokenExpiry;
@@ -44,7 +44,7 @@ export const requestPasswordReset = catchAsync(async (req, res, next) => {
   }
 });
 
-// Reset password
+                 
 export const resetPassword = catchAsync(async (req, res, next) => {
   const { token, newPassword } = req.body;
 
@@ -68,7 +68,7 @@ export const resetPassword = catchAsync(async (req, res, next) => {
   });
 });
 
-// Change password (authenticated user)
+                                       
 export const changePassword = catchAsync(async (req, res, next) => {
   const { currentPassword, newPassword } = req.body;
   const userId = req.userId;

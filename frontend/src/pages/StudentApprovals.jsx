@@ -21,7 +21,7 @@ const StudentApprovals = () => {
     const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState("");
     
-    // Rejection Modal State
+                            
     const [rejectionModal, setRejectionModal] = useState({ show: false, id: null });
     const [rejectionReason, setRejectionReason] = useState("");
     const [rejectionLoading, setRejectionLoading] = useState(false);
@@ -173,7 +173,7 @@ const StudentApprovals = () => {
                     </div>
                 )}
 
-                {/* Rejection Modal */}
+                {                     }
                 {rejectionModal.show && (
                     <div className="fixed inset-0 z-[120] flex items-center justify-center p-6 bg-slate-900/40 backdrop-blur-md animate-fade-in">
                         <div className="bg-white w-full max-w-lg rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100 animate-scale-up">

@@ -49,7 +49,7 @@ const registrationSchema = new mongoose.Schema(
       of: String,
       default: {},
     },
-    // MILESTONE 3 FEATURE START
+                                
     notes: {
       type: String,
       default: null,
@@ -68,15 +68,15 @@ const registrationSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
-    // MILESTONE 3 FEATURE END
+                              
   },
   { timestamps: true }
 );
 
-// Ensure unique registration (user can't register for the same event twice)
+                                                                            
 registrationSchema.index({ event: 1, user: 1 }, { unique: true });
 
-// MILESTONE 3 FEATURE START
+                            
 registrationSchema.index({ event: 1, status: 1 });
 registrationSchema.index({ user: 1, status: 1 });
 
@@ -128,7 +128,7 @@ registrationSchema.statics.getStats = async function (eventId) {
 
   return result;
 };
-// MILESTONE 3 FEATURE END
+                          
 
 export const Registration = mongoose.model("Registration", registrationSchema);
 export default Registration;

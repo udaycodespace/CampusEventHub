@@ -210,12 +210,12 @@ const DashboardLayout = ({ children, suppressAdminNav = false, pendingRegistrati
 
     return (
         <div className="flex min-h-screen w-full bg-slate-50 text-slate-800">
-            {/* Desktop Sidebar */}
+            {                     }
             <aside className="w-64 bg-white border-r border-slate-200 h-screen fixed left-0 top-0 hidden lg:flex flex-col z-30">
                 <NavContent />
             </aside>
 
-            {/* Mobile Sidebar Overlay */}
+            {                            }
             {isSidebarMobileOpen && (
                 <div
                     className="fixed inset-0 bg-slate-900/45 z-40 lg:hidden"
@@ -223,7 +223,7 @@ const DashboardLayout = ({ children, suppressAdminNav = false, pendingRegistrati
                 />
             )}
 
-            {/* Mobile Sidebar */}
+            {                    }
             <aside className={`fixed left-0 top-0 bottom-0 w-72 bg-white z-50 transition-transform duration-200 lg:hidden flex flex-col ${isSidebarMobileOpen ? 'translate-x-0' : '-translate-x-full'}`}>
                 <div className="absolute right-4 top-4">
                     <button onClick={() => setIsSidebarMobileOpen(false)} className="p-2 text-slate-400 hover:text-slate-600">
@@ -233,9 +233,9 @@ const DashboardLayout = ({ children, suppressAdminNav = false, pendingRegistrati
                 <NavContent />
             </aside>
 
-            {/* Main Content Area */}
+            {                       }
             <div className="flex-1 lg:ml-64 flex flex-col min-h-screen">
-                {/* Header */}
+                {            }
                 <header className="h-16 bg-white border-b border-slate-200 sticky top-0 z-20 px-6 md:px-8 flex items-center justify-between">
                     <div className="flex items-center lg:hidden">
                         <button
@@ -252,7 +252,7 @@ const DashboardLayout = ({ children, suppressAdminNav = false, pendingRegistrati
                     <div className="flex-1" />
 
                     <div className="flex items-center gap-6">
-                        {/* Notifications */}
+                        {                   }
                         <div className="relative">
                             <button
                                 onClick={() => setShowNotifications(!showNotifications)}
@@ -291,7 +291,7 @@ const DashboardLayout = ({ children, suppressAdminNav = false, pendingRegistrati
                             )}
                         </div>
 
-                        {/* User Profile */}
+                        {                  }
                         <div className="flex items-center gap-4 pl-6 border-l border-slate-200">
                             <div className="text-right hidden sm:block">
                                 <p className="text-sm font-semibold text-slate-900 leading-none mb-1">{user?.firstName} {user?.lastName}</p>

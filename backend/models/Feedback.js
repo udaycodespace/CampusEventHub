@@ -39,10 +39,10 @@ const feedbackSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
-// User can only give feedback once per event
+                                             
 feedbackSchema.index({ eventId: 1, userId: 1 }, { unique: true });
 
-// Backward-compatible aliases.
+                               
 feedbackSchema.virtual("event").get(function () {
     return this.eventId;
 });

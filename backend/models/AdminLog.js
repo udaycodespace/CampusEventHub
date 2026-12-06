@@ -25,7 +25,7 @@ const adminLogSchema = new mongoose.Schema({
     },
     targetId: {
         type: mongoose.Schema.Types.ObjectId,
-        required: false, // Could be any of the models
+        required: false,                              
     },
     targetType: {
         type: String,
@@ -33,7 +33,7 @@ const adminLogSchema = new mongoose.Schema({
         required: false,
     },
     details: {
-        type: mongoose.Schema.Types.Mixed, // Stores changes or extra info
+        type: mongoose.Schema.Types.Mixed,                                
     },
     ipAddress: {
         type: String,

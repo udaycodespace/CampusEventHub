@@ -4,7 +4,7 @@ import { authenticate, canManageEvents } from "../middleware/auth.js";
 
 const router = express.Router();
 
-// Upload an image (returns a Cloudinary URL)
+                                             
 router.post("/image", authenticate, canManageEvents, upload.single("image"), (req, res) => {
     if (!req.file) {
         return res.status(400).json({ success: false, message: "No image uploaded" });
@@ -13,7 +13,7 @@ router.post("/image", authenticate, canManageEvents, upload.single("image"), (re
         success: true,
         message: "Image uploaded successfully",
         data: {
-            url: req.file.path, // Cloudinary URL
+            url: req.file.path,                  
             publicId: req.file.filename,
         },
     });

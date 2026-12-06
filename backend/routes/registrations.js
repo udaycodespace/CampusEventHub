@@ -18,16 +18,16 @@ import { authenticate, isStudent, canManageEvents, isSuperAdmin } from "../middl
 
 const router = express.Router();
 
-// Student routes (stable)
+                          
 router.get("/my", authenticate, isStudent, getMyRegistrations);
 router.patch("/:id/confirm-waitlist", authenticate, isStudent, confirmWaitlist);
 
-// Canonical student registration endpoint
+                                          
 router.post("/register/:eventId", authenticate, isStudent, registerForEvent);
 router.get("/:id", authenticate, getRegistrationById);
 router.delete("/:id", authenticate, isStudent, cancelRegistration);
 
-// Admin / College Admin routes
+                               
 router.get("/event/:eventId", authenticate, canManageEvents, getEventRegistrations);
 router.get("/event/:eventId/export", authenticate, canManageEvents, exportRegistrations);
 router.patch("/:id/approve", authenticate, canManageEvents, approveRegistration);

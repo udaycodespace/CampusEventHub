@@ -78,7 +78,7 @@ const eventSchema = new mongoose.Schema({
     default: "pending_approval",
   },
   bannerImage: {
-    type: String, // Cloudinary URL
+    type: String,                  
     default: "",
   },
   imageUrl: {
@@ -168,29 +168,29 @@ const eventSchema = new mongoose.Schema({
   },
 });
 
-// Actions to perform before saving the event
+                                             
 eventSchema.pre("save", async function () {
   this.updatedAt = Date.now();
 
-  // Validation to ensure endDate is after startDate
+                                                    
   if (this.endDate <= this.startDate) {
     throw new Error("End date must be after start date");
   }
 });
 
-// Virtual for event duration in days
+                                     
 eventSchema.virtual("durationDays").get(function () {
   const diffTime = Math.abs(this.endDate - this.startDate);
   return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 });
 
-// Method to check if registration is still open
+                                                
 eventSchema.methods.isRegistrationOpen = function () {
   if (!this.registrationDeadline) return true;
   return new Date() < this.registrationDeadline;
 };
 
-// Method to check if event is full
+                                   
 eventSchema.methods.isFull = function () {
   if (this.maxParticipants === null) return false;
   return this.currentParticipants >= this.maxParticipants;

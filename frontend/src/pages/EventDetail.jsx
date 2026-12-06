@@ -340,7 +340,7 @@ const EventDetail = () => {
            <Link to="/campus-feed" className="text-xs font-semibold tracking-widest text-indigo-600 hover:text-indigo-800 transition-colors">Browse events</Link>
          </div>
 
-         {/* Event Status Banners */}
+         {                          }
          {event.status === "cancelled" && (
            <div className="p-4 bg-rose-50 border border-rose-200 rounded-2xl flex items-center gap-3 animate-fade-in">
              <div className="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-600 flex-shrink-0">

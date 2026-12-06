@@ -82,23 +82,23 @@ const AdminDashboard = () => {
   const [creatingCollege, setCreatingCollege] = useState(false);
   const [collegeForm, setCollegeForm] = useState({ name: '', code: '', email: '', phone: '' });
 
-  // Rejection Modal State
+                          
   const [rejectionModal, setRejectionModal] = useState({ show: false, id: null, type: null });
   const [rejectionReason, setRejectionReason] = useState("");
   const [rejectionLoading, setRejectionLoading] = useState(false);
 
-  // Colleges tab state
+                       
   const [allColleges, setAllColleges] = useState([]);
   const [collegesLoading, setCollegesLoading] = useState(false);
   const [collegeSearch, setCollegeSearch] = useState('');
 
-  // Users tab state
+                    
   const [allUsers, setAllUsers] = useState([]);
   const [usersLoading, setUsersLoading] = useState(false);
   const [userSearch, setUserSearch] = useState('');
   const [userRoleFilter, setUserRoleFilter] = useState('all');
 
-  // Events tab state
+                     
   const [allEvents, setAllEvents] = useState([]);
   const [eventsLoading, setEventsLoading] = useState(false);
   const [eventSearch, setEventSearch] = useState('');
@@ -233,7 +233,7 @@ const AdminDashboard = () => {
         frequentEditEvents: Array.isArray(data.frequentEditEvents) ? data.frequentEditEvents : [],
         capacityAnomalies: Array.isArray(data.capacityAnomalies) ? data.capacityAnomalies : [],
       });
-    } catch { /* signals are non-blocking */ }
+    } catch {                                }
     finally { setSignalsLoading(false); }
   };
 
@@ -417,7 +417,7 @@ const AdminDashboard = () => {
       const type = String(activity.type || "").toUpperCase();
       if (!type) return false;
 
-      // Drop noisy approval-only entries to keep this feed high-signal.
+                                                                        
       if (type === "STUDENT_APPROVE" || type === "ADMIN_APPROVE" || type === "REGISTRATION_APPROVE") {
         return false;
       }
@@ -535,7 +535,7 @@ const AdminDashboard = () => {
   return (
     <DashboardLayout>
       <div className="max-w-7xl mx-auto space-y-10 animate-fade-in">
-        {/* Header Section */}
+        {                    }
         <header className="flex flex-col gap-2 pb-3 border-b border-slate-100">
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
             {activeTab === 'overview' && 'Superadmin Dashboard'}
@@ -877,14 +877,14 @@ const AdminDashboard = () => {
               ))}
             </div>
 
-            {/* Governance Signals Panel */}
+            {                              }
             {signalsLoading ? (
               <div className="flex items-center justify-center py-10">
                 <div className="w-8 h-8 border-4 border-slate-100 border-t-indigo-600 rounded-full animate-spin" />
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Low Rating Alerts */}
+                {                       }
                 <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                   <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
@@ -906,7 +906,7 @@ const AdminDashboard = () => {
                   </div>
                 </div>
 
-                {/* High No-Show Events */}
+                {                         }
                 <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                   <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
@@ -928,7 +928,7 @@ const AdminDashboard = () => {
                   </div>
                 </div>
 
-                {/* Frequent Event Edits */}
+                {                          }
                 <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                   <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-indigo-500 shrink-0" />
@@ -950,7 +950,7 @@ const AdminDashboard = () => {
                   </div>
                 </div>
 
-                {/* Capacity Anomalies */}
+                {                        }
                 <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
                   <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-violet-500 shrink-0" />
@@ -1106,7 +1106,7 @@ const AdminDashboard = () => {
 
         {activeTab === "colleges" && (
           <div className="space-y-8 animate-fade-in">
-            {/* Add College Form */}
+            {                      }
             <section className="bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
               <div className="px-8 py-6 border-b border-slate-50 bg-slate-50/50 flex justify-between items-center">
                 <div>
@@ -1127,7 +1127,7 @@ const AdminDashboard = () => {
                   </button>
                 </form>
               </div>
-              {/* Search */}
+              {            }
               <div className="px-8 py-4 border-b border-slate-50">
                 <div className="max-w-sm">
                   <input className="w-full px-4 py-2.5 bg-slate-50 rounded-xl text-sm border-none outline-none" placeholder="Search colleges..." value={collegeSearch} onChange={(e) => setCollegeSearch(e.target.value)} />
@@ -1455,7 +1455,7 @@ const AdminDashboard = () => {
 
         {activeTab === "approvals" && (
           <div className="space-y-12 animate-fade-in">
-            {/* Identity Requests */}
+            {                       }
             <section className="bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm shadow-slate-200/50">
               <div className="px-8 py-6 border-b border-slate-50 bg-slate-50/50 flex justify-between items-center">
                 <div className="flex flex-col">
@@ -1540,7 +1540,7 @@ const AdminDashboard = () => {
               </div>
             </section>
 
-            {/* Event Protocols */}
+            {                     }
             <section className="bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm shadow-slate-200/50">
               <div className="px-8 py-6 border-b border-slate-50 bg-slate-50/50 flex justify-between items-center">
                 <div className="flex flex-col">

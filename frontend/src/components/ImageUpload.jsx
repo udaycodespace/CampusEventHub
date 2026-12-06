@@ -12,7 +12,7 @@ const ImageUpload = ({ label, onUpload, defaultValue = null }) => {
         const file = e.target.files[0];
         if (!file) return;
 
-        // Validation
+                     
         if (file.size > 5 * 1024 * 1024) {
             toast.error("Image must be smaller than 5MB");
             return;
@@ -29,7 +29,7 @@ const ImageUpload = ({ label, onUpload, defaultValue = null }) => {
             });
             const url = res.data.data.url;
             setPreview(url);
-            // Use callback to avoid race conditions with parent state
+                                                                      
             onUpload(url);
             toast.success("Image uploaded!", { id: loadingToast });
         } catch (err) {

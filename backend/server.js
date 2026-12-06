@@ -6,13 +6,13 @@ import app from "./app.js";
 
 const PORT = process.env.PORT || 5000;
 
-/*
-  Environment configuration
-*/
+  
+                           
+  
 dotenv.config({ path: ".env.local" });
 dotenv.config();
 
-// Critical Environment Variable Check
+                                      
 const requiredEnv = ["MONGO_URI", "JWT_SECRET", "FRONTEND_URL"];
 requiredEnv.forEach((env) => {
   if (!process.env[env] && process.env.NODE_ENV !== "test") {

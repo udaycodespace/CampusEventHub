@@ -9,7 +9,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const res = await API.post("/auth/login", { email, password });
-    // Token is now set in HttpOnly cookie by server
+                                                    
     const userData = res.data.data.user;
     setUser(userData);
     return userData;

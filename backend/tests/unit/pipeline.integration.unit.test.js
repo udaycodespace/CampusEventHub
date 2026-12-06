@@ -1,16 +1,16 @@
-/**
- * Core Pipeline Integration Tests (unit-style with mocks — no MongoDB binary dependency)
- *
- * Pipeline covered:
- *   1. Event creation → pending_approval status
- *   2. Event approval → approved status
- *   3. Registration → approved status (capacity available)
- *   4. Registration → waitlisted when event is full
- *   5. Waitlist promotion when a registration is cancelled
- *   6. Attendance marking (attended / no_show)
- *   7. Feedback submission gate (requires attended registration)
- *   8. Feedback uniqueness (one per student per event)
- */
+   
+                                                                                         
+  
+                    
+                                                
+                                        
+                                                           
+                                                    
+                                                           
+                                               
+                                                                 
+                                                       
+   
 
 import { jest, describe, test, expect, beforeEach } from "@jest/globals";
 import { promoteNextWaitlistedRegistration, markAttendance, registerForEvent } from "../../controllers/registrationController.js";
@@ -23,7 +23,7 @@ import { User } from "../../models/User.js";
 
 const flushAsync = () => new Promise((resolve) => setImmediate(resolve));
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
+                                                                                 
 
 function makeSave(target) {
   return jest.fn().mockImplementation(async () => { return target; });
@@ -36,7 +36,7 @@ function makeReqRes(body = {}, params = {}, userId = "user1", userRole = "colleg
   return { req, res, next };
 }
 
-// ─── 1. Event Creation + Lifecycle ───────────────────────────────────────────
+                                                                                
 
 describe("Event lifecycle pipeline", () => {
   beforeEach(() => {
@@ -62,7 +62,7 @@ describe("Event lifecycle pipeline", () => {
       populate: () => Promise.resolve(event),
     });
 
-    // Stub admin action log and notifications
+                                              
     jest.spyOn(User, "find").mockResolvedValue([]);
 
     const { req, res, next } = makeReqRes({}, { id: "event1" }, "superadmin1", "admin");
@@ -138,7 +138,7 @@ describe("Event lifecycle pipeline", () => {
   });
 });
 
-// ─── 2. Registration Pipeline ─────────────────────────────────────────────────
+                                                                                 
 
 describe("Registration pipeline", () => {
   beforeEach(() => {
@@ -295,7 +295,7 @@ describe("Registration pipeline", () => {
   });
 });
 
-// ─── 3. Attendance Marking ────────────────────────────────────────────────────
+                                                                                 
 
 describe("Attendance marking pipeline", () => {
   beforeEach(() => {
@@ -366,13 +366,13 @@ describe("Attendance marking pipeline", () => {
     const { req, res, next } = makeReqRes({ status: "attended" }, { id: "reg1" }, "admin1", "college_admin");
     await markAttendance(req, res, next);
 
-    // Should be blocked because admin1 !== other_admin and role is college_admin (not superadmin)
+                                                                                                  
     expect(next).toHaveBeenCalledTimes(1);
     expect(next.mock.calls[0][0].statusCode).toBe(403);
   });
 });
 
-// ─── 4. Feedback Pipeline ─────────────────────────────────────────────────────
+                                                                                 
 
 describe("Feedback pipeline", () => {
   beforeEach(() => {
@@ -489,7 +489,7 @@ describe("Feedback pipeline", () => {
   });
 });
 
-// ─── 5. Lifecycle Mapping ─────────────────────────────────────────────────────
+                                                                                 
 
 describe("Lifecycle state mapping", () => {
   test("deriveLifecycleState maps current enum correctly", async () => {

@@ -9,7 +9,7 @@ import catchAsync from "../utils/catchAsync.js";
 
 
 
-// Super Admin Dashboard - Full platform overview
+                                                 
 export const getSuperAdminStats = catchAsync(async (req, res) => {
     const now = new Date();
 
@@ -38,7 +38,7 @@ export const getSuperAdminStats = catchAsync(async (req, res) => {
         Registration.countDocuments({}),
         Registration.countDocuments({ status: "approved" }),
         Registration.countDocuments({ status: "pending" }),
-        null, // recentLogs removed in favor of notifications
+        null,                                                
         Event.find({ isActive: true }).select("title startDate endDate currentParticipants maxParticipants registrationDeadline isApproved college category")
             .populate("college", "name code").sort({ startDate: 1 }).limit(20),
         Registration.countDocuments({
@@ -46,24 +46,24 @@ export const getSuperAdminStats = catchAsync(async (req, res) => {
         }),
     ]);
 
-    // Derive deadline alerts: events with deadline in next 48 hours
+                                                                    
     const deadlineAlerts = allEvents.filter(e =>
         e.registrationDeadline &&
         new Date(e.registrationDeadline) > now &&
         (new Date(e.registrationDeadline) - now) < 48 * 60 * 60 * 1000
     );
 
-    // Capacity alerts: events > 80% full
+                                         
     const capacityAlerts = allEvents.filter(e =>
         e.maxParticipants && e.currentParticipants >= e.maxParticipants * 0.8
     );
 
-    // Ongoing events
+                     
     const ongoingEvents = allEvents.filter(e =>
         new Date(e.startDate) <= now && new Date(e.endDate) >= now
     ).length;
 
-    // Map activities for frontend
+                                  
     const allowedTypes = [
         "EVENT_CREATE", "EVENT_APPROVE", "EVENT_REJECT",
         "EVENT_UPDATE", "ADMIN_APPROVE", "ADMIN_REJECT",
@@ -140,7 +140,7 @@ export const getSuperAdminStats = catchAsync(async (req, res) => {
     });
 });
 
-// College Admin Dashboard - College-specific overview
+                                                      
 export const getCollegeAdminStats = catchAsync(async (req, res) => {
     const collegeId = req.user.college;
     const now = new Date();
@@ -168,19 +168,19 @@ export const getCollegeAdminStats = catchAsync(async (req, res) => {
         ? Math.round((totalParticipants / totalConfiguredCapacity) * 100)
         : 0;
 
-    // Deadline alerts for their own events
+                                           
     const deadlineAlerts = events.filter(e =>
         e.registrationDeadline &&
         new Date(e.registrationDeadline) > now &&
         (new Date(e.registrationDeadline) - now) < 48 * 60 * 60 * 1000
     );
 
-    // Capacity alerts
+                      
     const capacityAlerts = events.filter(e =>
         e.maxParticipants && e.currentParticipants >= e.maxParticipants * 0.8
     );
 
-    // Activity Mapper
+                      
     const messageMap = {
         EVENT_APPROVE: "Your event was approved and is now live",
         EVENT_REJECT: "Your event application was rejected",
@@ -235,7 +235,7 @@ export const getCollegeAdminStats = catchAsync(async (req, res) => {
     });
 });
 
-// Student Dashboard - Personal activity overview
+                                                 
 export const getStudentStats = catchAsync(async (req, res) => {
     const userId = req.userId;
     const now = new Date();
@@ -274,9 +274,9 @@ export const getStudentStats = catchAsync(async (req, res) => {
     const pastAttended = myRegistrations.filter(r => r.status === "attended");
     const feedbackPending = pastAttended.filter(r => r.event && new Date(r.event.endDate) < now).length;
 
-    const avgPulse = avgPulseResult.length > 0 ? (avgPulseResult[0].avgRating * 2).toFixed(1) : "8.5"; // Scale to 10 for "Pulse"
+    const avgPulse = avgPulseResult.length > 0 ? (avgPulseResult[0].avgRating * 2).toFixed(1) : "8.5";                           
 
-    // Achievement logic
+                        
     const attendedCount = pastAttended.length;
     let tier = "Campus Novice";
     let nextTierThreshold = 5;
@@ -294,7 +294,7 @@ export const getStudentStats = catchAsync(async (req, res) => {
     const progress = Math.min(100, Math.round((attendedCount / nextTierThreshold) * 100));
     const remaining = Math.max(0, nextTierThreshold - attendedCount);
 
-    // Deadline alerts: upcoming events closing within 24 hours
+                                                               
     const deadlineAlerts = upcomingEvents.filter(e =>
         e.registrationDeadline &&
         new Date(e.registrationDeadline) > now &&
@@ -329,7 +329,7 @@ export const getStudentStats = catchAsync(async (req, res) => {
     });
 });
 
-// Analytics Stats (Charts)
+                           
 export const getAnalytics = catchAsync(async (req, res) => {
     const role = req.userRole;
     const now = new Date();
@@ -340,8 +340,8 @@ export const getAnalytics = catchAsync(async (req, res) => {
     let collegeParticipation = [];
 
     if (role === 'admin') {
-        // SuperAdmin Analytics
-        // 1. Registration trend (last 30 days)
+                               
+                                               
         registrationTrend = await Registration.aggregate([
             { $match: { createdAt: { $gte: thirtyDaysAgo } } },
             {
@@ -353,7 +353,7 @@ export const getAnalytics = catchAsync(async (req, res) => {
             { $sort: { "_id": 1 } }
         ]);
 
-        // 2. Category distribution
+                                   
         categoryDistribution = await Event.aggregate([
             { $match: { isActive: true } },
             {
@@ -364,7 +364,7 @@ export const getAnalytics = catchAsync(async (req, res) => {
             }
         ]);
 
-        // 3. College participation (top 10)
+                                            
         collegeParticipation = await Registration.aggregate([
             {
                 $group: {
@@ -384,7 +384,7 @@ export const getAnalytics = catchAsync(async (req, res) => {
             { $limit: 10 }
         ]);
 
-        // Fallback: if no registrations yet, rank by active event count per college
+                                                                                    
         if (!collegeParticipation.length) {
             collegeParticipation = await Event.aggregate([
                 { $match: { isActive: true } },
@@ -408,10 +408,10 @@ export const getAnalytics = catchAsync(async (req, res) => {
         }
 
     } else if (role === 'college_admin') {
-        // College Admin Analytics
+                                  
         const collegeId = req.user.college;
 
-        // 1. Registration trend for their college
+                                                  
         registrationTrend = await Registration.aggregate([
             { $match: { college: collegeId, createdAt: { $gte: thirtyDaysAgo } } },
             {
@@ -423,7 +423,7 @@ export const getAnalytics = catchAsync(async (req, res) => {
             { $sort: { "_id": 1 } }
         ]);
 
-        // 2. Event category distribution
+                                         
         categoryDistribution = await Event.aggregate([
             { $match: { college: collegeId, isActive: true } },
             {
@@ -434,7 +434,7 @@ export const getAnalytics = catchAsync(async (req, res) => {
             }
         ]);
 
-        // 3. Top events by registration
+                                        
         collegeParticipation = await Event.aggregate([
             { $match: { college: collegeId, isActive: true } },
             { $sort: { currentParticipants: -1 } },
@@ -458,21 +458,21 @@ export const getAnalytics = catchAsync(async (req, res) => {
     });
 });
 
-/**
- * GET /api/dashboards/signals
- * SuperAdmin-only governance signals for the Control Tower.
- *
- * Computes four signal categories:
- *  1. lowRatingAlerts    – events with avg feedback rating < 2.5 (min 3 reviews)
- *  2. highNoShowEvents   – past events where no-shows > 40% of attended+no_show
- *  3. frequentEditEvents – approved events edited >= 3 times (update_pending flips)
- *  4. capacityAnomalies  – events capped at < 5 participants OR > 500 participants
- */
+   
+                              
+                                                            
+  
+                                   
+                                                                                 
+                                                                                
+                                                                                    
+                                                                                   
+   
 export const getPlatformSignals = catchAsync(async (req, res) => {
     const now = new Date();
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
-    // ── Signal 1: Low rating alerts ──────────────────────────────────────────
+                                                                                
     const lowRatingRaw = await Feedback.aggregate([
         {
             $group: {
@@ -513,7 +513,7 @@ export const getPlatformSignals = catchAsync(async (req, res) => {
         { $limit: 10 },
     ]);
 
-    // ── Signal 2: High no-show events (past events, last 30 days) ────────────
+                                                                                
     const noShowRaw = await Registration.aggregate([
         {
             $match: {
@@ -579,8 +579,8 @@ export const getPlatformSignals = catchAsync(async (req, res) => {
         { $limit: 10 },
     ]);
 
-    // ── Signal 3: Frequent event edits (AdminLog approach) ───────────────────
-    // Count EVENT_UPDATE log entries per event in the last 30 days
+                                                                                
+                                                                   
     let frequentEditEvents = [];
     try {
         frequentEditEvents = await AdminLog.aggregate([
@@ -630,17 +630,17 @@ export const getPlatformSignals = catchAsync(async (req, res) => {
             { $limit: 10 },
         ]);
     } catch (_err) {
-        // AdminLog may not have edit entries yet — degrade gracefully
+                                                                      
         frequentEditEvents = [];
     }
 
-    // ── Signal 4: Capacity anomalies ─────────────────────────────────────────
+                                                                                
     const capacityAnomalies = await Event.find({
         isActive: true,
         isApproved: true,
         $or: [
-            { maxParticipants: { $gt: 0, $lt: 5 } },      // unusually small cap
-            { maxParticipants: { $gt: 500 } },              // unusually large cap
+            { maxParticipants: { $gt: 0, $lt: 5 } },                            
+            { maxParticipants: { $gt: 500 } },                                    
         ],
     })
         .populate("college", "name")

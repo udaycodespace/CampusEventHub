@@ -74,12 +74,12 @@ const collegeSchema = new mongoose.Schema({
   },
 });
 
-// Update the updatedAt field before saving
+                                           
 collegeSchema.pre("save", async function () {
   this.updatedAt = Date.now();
 });
 
-// Virtual for full address
+                           
 collegeSchema.virtual("fullAddress").get(function () {
   const parts = [];
   if (this.address.street) parts.push(this.address.street);

@@ -19,29 +19,29 @@ const normalizeNotificationType = (type) => {
     return "ACCOUNT_UPDATE";
 };
 
-/**
- * Sends a notification to a user (In-app and optionally Email)
- * @param {Object} params
- * @param {string} params.recipientId - Recipient User ID
- * @param {string} params.type - Enum notification type
- * @param {string} params.title - Title
- * @param {string} params.message - Body content
- * @param {string} params.link - UI link
- * @param {boolean} params.sendEmail - Whether to send a matching email
- */
+   
+                                                               
+                         
+                                                         
+                                                       
+                                       
+                                                
+                                        
+                                                                       
+   
 export const notifyUser = async ({
     recipientId,
     type,
     title,
     message,
     link,
-    email, // Email address if sending email
+    email,                                  
     shouldSendEmail = false
 }) => {
     try {
         const normalizedType = normalizeNotificationType(type);
 
-        // 1. Create In-App Notification
+                                        
         await Notification.create({
             recipient: recipientId,
             type: normalizedType,
@@ -50,7 +50,7 @@ export const notifyUser = async ({
             link,
         });
 
-        // 2. Send Email if requested
+                                     
         if (shouldSendEmail && email) {
             await sendEmail({
                 email,

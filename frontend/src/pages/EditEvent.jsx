@@ -127,7 +127,7 @@ const EditEvent = () => {
             ? form.dosAndDonts.split(",").map(d => d.trim()).filter(d => d !== "")
             : [];
 
-        // Validate date ordering
+                                 
         if (form.registrationDeadline && form.startDate) {
             if (new Date(form.registrationDeadline) >= new Date(form.startDate)) {
                 toast.error("Registration deadline must be before the event start time.", { id: loadingToast });
@@ -170,7 +170,7 @@ const EditEvent = () => {
     return (
         <DashboardLayout>
             <div className="max-w-6xl mx-auto space-y-12 animate-fade-in pb-20">
-                {/* Header Section */}
+                {                    }
                 <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                     <div>
                         <div className="flex items-center gap-3 mb-4">
@@ -185,9 +185,9 @@ const EditEvent = () => {
                 </header>
 
                 <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                    {/* Left Column: Visual & Configuration */}
+                    {                                         }
                     <div className="lg:col-span-2 space-y-12">
-                        {/* 1. Visual Identity */}
+                        {                        }
                         <section className="bg-white border border-slate-100 rounded-[3rem] p-10 shadow-sm space-y-8">
                             <div className="flex items-center gap-3 pb-6 border-b border-slate-50">
                                 <div className="p-3 rounded-2xl bg-indigo-50 text-indigo-600">
@@ -206,7 +206,7 @@ const EditEvent = () => {
                             />
                         </section>
 
-                        {/* 2. Primary Configuration */}
+                        {                              }
                         <section className="bg-white border border-slate-100 rounded-[3rem] p-10 shadow-sm space-y-10">
                             <div className="flex items-center gap-3 pb-6 border-b border-slate-50">
                                 <div className="p-3 rounded-2xl bg-slate-900 text-white">
@@ -257,7 +257,7 @@ const EditEvent = () => {
                             />
                         </section>
 
-                        {/* 3. Participation Protocol */}
+                        {                               }
                         <section className="bg-white border border-slate-100 rounded-[3rem] p-10 shadow-sm space-y-8">
                             <div className="flex items-center justify-between pb-6 border-b border-slate-50">
                                 <div className="flex items-center gap-3">
@@ -323,7 +323,7 @@ const EditEvent = () => {
                         </section>
                     </div>
 
-                    {/* Right Column */}
+                    {                  }
                     <div className="space-y-12">
                         <section className="bg-white border border-slate-100 rounded-[3rem] p-10 shadow-sm space-y-10 sticky top-8">
                             <div className="flex items-center gap-3 pb-6 border-b border-slate-50">

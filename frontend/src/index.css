@@ -3,9 +3,9 @@
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --color-primary: #4f46e5;
-  /* Indigo */
+  
   --color-accent: #6366f1;
-  /* Lighter Indigo */
+  
   --color-bg: #ffffff;
   --color-surface: #f9fafb;
   --color-border: #e2e8f0;
@@ -26,14 +26,14 @@
   }
 }
 
-/* Professional SaaS Tokens */
+
 :root {
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
-/* Light Mode Utilities */
+
 @utility glass-card {
   @apply bg-white border border-slate-200 rounded-lg transition-colors duration-150;
   box-shadow: var(--shadow-sm);
@@ -76,7 +76,7 @@
   }
 }
 
-/* Refined Animations */
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -91,7 +91,7 @@
   animation: fadeIn 0.2s ease-out forwards;
 }
 
-/* Minimal Form Styling */
+
 input,
 select,
 textarea {
@@ -106,7 +106,7 @@ label {
   @apply text-xs font-semibold text-slate-600 mb-1.5 block;
 }
 
-/* Professional Scrollbar */
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -173,7 +173,7 @@ label {
   letter-spacing: -0.03em;
 }
 
-/* Greta Dashboard Pack Tokens */
+
 @utility greta-card {
   @apply bg-white border border-slate-200 rounded-xl p-6 transition-colors duration-150;
   box-shadow: var(--shadow-sm);
@@ -223,7 +223,7 @@ label {
   @apply text-[11px] font-semibold text-slate-500;
 }
 
-/* Dashboard-wide normalization layer for legacy utility-heavy pages */
+
 .app-shell .uppercase {
   text-transform: none !important;
 }
@@ -250,7 +250,7 @@ label {
   box-shadow: var(--shadow-sm) !important;
 }
 
-/* Micro consistency pass: heading rhythm, compact badges, and dense labels */
+
 .app-shell h1 {
   line-height: 1.2;
   letter-spacing: -0.01em;
