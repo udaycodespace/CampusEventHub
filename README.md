@@ -83,10 +83,6 @@ Attendance is marked through the registration-management flow. QR check-in is no
 - Attendance tracking, event feedback, and dashboards for all three roles.
 - Admin moderation and platform analytics.
 
-## Screenshots
-
-Product screenshots and a demo recording are not available yet. The logo above is branding, not a product screenshot. When captures are ready, store README screenshots in `docs/assets/screenshots/`; the app's campus-life fallback image is used by UI screens and is not a screenshot.
-
 ## Tech stack
 
 | Area | Technologies |
