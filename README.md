@@ -182,10 +182,4 @@ See [code-standards.md](docs/code-standards.md) for repository conventions.
 | `npm run seed` | Add safe development demo data |
 | `npm run check:no-comments` | Check source files for disallowed comments |
 
-## Demo deployment
-
-The public demo uses a separate database containing dummy data only. It resets weekly; never enter real or sensitive information. The API may wake slowly after idle periods, and keep-alive pings are best-effort. Scheduled workflows can be delayed or skipped and run only from the default branch. GitHub may disable schedules in public repositories after 60 days without repository activity.
-
-Monthly, confirm the keep-alive, job, and demo-reset workflows remain enabled. See [docs/deployment.md](docs/deployment.md) for the provider comparison, manual setup, and uptime-monitor instructions.
-
 This project uses the [MIT License](LICENSE). If CampusEventHub is useful to you, consider starring the repository.
