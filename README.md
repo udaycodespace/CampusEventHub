@@ -1,3 +1,5 @@
+# CampusEventHub
+
 <div align="center">
   <img src="./docs/assets/logo.svg" alt="CampusEventHub logo" width="400">
 
@@ -27,6 +29,12 @@
     <a href="CONTRIBUTING.md">Contributing guide</a>
   </p>
 </div>
+
+## Get to Know CampusEventHub
+
+Watch our 20-second introduction to understand the vision behind the project, what we're building, and why it matters.
+
+https://github.com/user-attachments/assets/e62230b3-c879-40fb-9fae-c64d50421e19
 
 ## The problem
 
@@ -77,6 +85,10 @@ Attendance is marked through the registration-management flow. QR check-in is no
 - Attendance tracking, event feedback, and dashboards for all three roles.
 - Admin moderation and platform analytics.
 
+## Screenshots
+
+Product screenshots and a demo recording are not available yet. The logo above is branding, not a product screenshot. When captures are ready, store README screenshots in `docs/assets/screenshots/`; the app's campus-life fallback image is used by UI screens and is not a screenshot.
+
 ## Tech stack
 
 | Area | Technologies |
@@ -84,10 +96,6 @@ Attendance is marked through the registration-management flow. QR check-in is no
 | Workspace | npm workspaces, Node.js 22.12 or newer |
 | API | Express 5, Mongoose 9, MongoDB, Jest, SuperTest |
 | Web | React 19, Vite 7, React Router 7, Tailwind CSS 4 |
-
-## Screenshots
-
-Product screenshots and a demo recording are not available yet. The logo above is branding, not a product screenshot. When captures are ready, store README screenshots in `docs/assets/screenshots/`; the app's campus-life fallback image is used by UI screens and is not a screenshot.
 
 ## Architecture
 
