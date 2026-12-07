@@ -18,11 +18,11 @@
     "check:no-comments": "node scripts/check-no-comments.mjs"
   },
   "dependencies": {
-    "dotenv": "17.2.4"
+    "dotenv": "18.0.10"
   },
   "devDependencies": {
-    "espree": "10.4.0",
-    "mongodb-memory-server-core": "10.4.3",
-    "postcss": "8.5.6"
+    "espree": "11.2.0",
+    "mongodb-memory-server-core": "11.4.0",
+    "postcss": "8.5.34"
   }
 }
